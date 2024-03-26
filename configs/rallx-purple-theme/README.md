@@ -1,3 +1,3 @@
 # rallx-purple-theme
 
-This library was generated with [Nx](https://nx.dev).
+Rallx purple theme that can be pared up with tailwind or any UI library or style system

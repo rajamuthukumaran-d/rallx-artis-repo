@@ -42,6 +42,7 @@
   "dependencies": {
     "@expo/metro-config": "~0.17.3",
     "@expo/metro-runtime": "~3.1.1",
+    "dayjs": "^1.11.10",
     "expo": "~50.0.3",
     "expo-constants": "^15.4.5",
     "expo-linking": "^6.2.2",
