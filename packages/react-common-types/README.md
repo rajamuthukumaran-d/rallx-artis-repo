@@ -1,3 +1,3 @@
 # react-common-types
 
-This library was generated with [Nx](https://nx.dev).
+Set of common react types that can be reused

@@ -17,11 +17,16 @@
     "paths": {
       "common-functions": ["packages/common-functions/src/index.ts"],
       "common-types": ["packages/common-types/src/index.ts"],
+      "rallx-mobile-material-you": [
+        "packages/rallx-mobile-material-you/src/index.ts"
+      ],
       "rallx-purple-theme": ["configs/rallx-purple-theme/src/index.ts"],
       "react-common-types": ["packages/react-common-types/src/index.ts"],
+      "react-hooks": ["packages/react-hooks/src/index.ts"],
       "react-native-common-types": [
         "packages/react-native-common-types/src/index.ts"
-      ]
+      ],
+      "react-native-hook": ["packages/react-native-hook/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]

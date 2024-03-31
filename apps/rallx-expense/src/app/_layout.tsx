@@ -1,8 +1,50 @@
+import { Text, ThemeProvider } from 'rallx-mobile-material-you';
 import '../../global.css';
-import { Slot } from 'expo-router';
+import { Slot, Stack } from 'expo-router';
+import {
+  DarkTheme,
+  LightTheme,
+  Theme,
+  reactNativePaperDark,
+  reactNativePaperLight,
+} from 'rallx-purple-theme';
+import { usePoppins } from 'react-native-hook';
+import { View, useColorScheme } from 'react-native';
+import { ThemeProvider as NavigationThemeProvider } from '@react-navigation/native';
 
 const Layout: React.FC = () => {
-  return <Slot />;
+  const [isFontLoaded] = usePoppins();
+  const colorScheme = useColorScheme();
+
+  if (!isFontLoaded) {
+    return (
+      <View>
+        <Text>Loading...</Text>
+      </View>
+    );
+  }
+
+  return (
+    <NavigationThemeProvider
+      value={colorScheme === 'dark' ? DarkTheme : LightTheme}
+    >
+      <ThemeProvider
+        theme={{
+          dark: reactNativePaperDark,
+          light: reactNativePaperLight,
+        }}
+        fontFamily="poppins"
+      >
+        <Stack>
+          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        </Stack>
+      </ThemeProvider>
+    </NavigationThemeProvider>
+  );
+};
+
+export const unstable_settings = {
+  initialRouteName: '(tabs)',
 };
 
 export default Layout;
