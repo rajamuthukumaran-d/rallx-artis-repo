@@ -1,30 +1,25 @@
 import React from 'react';
 import {
-  PaperProvider,
-  configureFonts,
   MD3DarkTheme,
   MD3LightTheme,
+  PaperProvider,
+  configureFonts,
 } from 'react-native-paper';
-import { useColorScheme } from 'react-native';
-import { useTheme } from 'react-hooks';
 import { ReactChild } from 'react-common-types';
+import { useTheme } from './useTheme';
 
 const UIProvider: React.FC<ReactChild> = ({ children }) => {
-  const { themeConfig } = useTheme();
-  const { theme, themeMode, fontFamily } = themeConfig || {};
-
-  const deviceColorScheme = useColorScheme();
-  const isDark = themeMode === 'dark' || deviceColorScheme === 'dark';
-  const defaultTheme = isDark
-    ? theme?.dark ?? MD3DarkTheme
-    : theme?.light ?? MD3LightTheme;
+  const { themeConfig, colorScheme } = useTheme();
+  const { fontFamily } = themeConfig || {};
+  const isDark = themeConfig?.themeMode === 'dark';
+  const defaultTheme = isDark ? MD3DarkTheme : MD3LightTheme;
 
   return (
     <PaperProvider
       theme={{
         ...defaultTheme,
         dark: isDark,
-        colors: defaultTheme.colors,
+        colors: colorScheme,
         fonts: fontFamily
           ? configureFonts({
               config: {

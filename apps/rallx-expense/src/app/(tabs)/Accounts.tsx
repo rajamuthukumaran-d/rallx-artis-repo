@@ -1,11 +1,12 @@
 import { Text } from 'rallx-mobile-material-you';
 import { View } from 'react-native';
+import { PageContainer } from '../../components/Layouts';
 
 const Accounts: React.FC = () => {
   return (
-    <View>
-      <Text className="text-3xl">Account</Text>
-    </View>
+    <PageContainer title="Account">
+      <Text>content here</Text>
+    </PageContainer>
   );
 };
 

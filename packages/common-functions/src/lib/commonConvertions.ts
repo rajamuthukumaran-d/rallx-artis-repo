@@ -62,7 +62,7 @@ export const numberFmt: NumberFmtProps = (num, config) => {
 
 // -----------------------------------------------------------------------
 
-export const convertToInt = (value: NumChar) => {
+export const convertToInt = (value?: NumChar) => {
   if (typeof value === 'string') return parseFloat(value);
   if (typeof value === 'number') return value;
   return 0;

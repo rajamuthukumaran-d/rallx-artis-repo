@@ -1,10 +1,10 @@
+import 'reflect-metadata';
 import { Text, ThemeProvider } from 'rallx-mobile-material-you';
 import '../../global.css';
-import { Slot, Stack } from 'expo-router';
+import { Stack } from 'expo-router';
 import {
   DarkTheme,
   LightTheme,
-  Theme,
   reactNativePaperDark,
   reactNativePaperLight,
 } from 'rallx-purple-theme';
@@ -37,6 +37,7 @@ const Layout: React.FC = () => {
       >
         <Stack>
           <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          <Stack.Screen name="(models)" options={{ headerShown: false }} />
         </Stack>
       </ThemeProvider>
     </NavigationThemeProvider>
