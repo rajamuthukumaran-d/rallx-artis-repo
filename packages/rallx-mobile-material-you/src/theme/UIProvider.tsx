@@ -8,7 +8,7 @@ import {
 import { ReactChild } from 'react-common-types';
 import { useTheme } from './useTheme';
 
-const UIProvider: React.FC<ReactChild> = ({ children }) => {
+export const UIProvider: React.FC<ReactChild> = ({ children }) => {
   const { themeConfig, colorScheme } = useTheme();
   const { fontFamily } = themeConfig || {};
   const isDark = themeConfig?.themeMode === 'dark';

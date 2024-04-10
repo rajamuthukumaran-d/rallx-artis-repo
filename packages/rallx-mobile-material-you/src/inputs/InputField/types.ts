@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import type { CommonInputComponentBase } from 'react-common-types';
 import type { KeyboardType } from 'react-native';
 import type { ReactNativeComponentBase } from 'react-native-common-types';
@@ -11,9 +10,14 @@ export type InputFieldProps = ReactNativeComponentBase<{
   onChangeText?: (text: string) => void;
   onBlur?: (e: any) => void;
   onFocus?: (e: any) => void;
-  rightIcon?: ReactNode;
-  leftIcon?: ReactNode;
+  rightIcon?: any;
+  leftIcon?: any;
   error?: string;
   keyboardType?: KeyboardType;
+  maxLength?: number;
+  showLength?: boolean;
+  multiline?: boolean;
+  editable?: boolean;
+  unmountErrorWhenNoErrors?: boolean;
 }> &
   CommonInputComponentBase;

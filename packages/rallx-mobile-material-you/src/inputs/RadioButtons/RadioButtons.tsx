@@ -1,6 +1,7 @@
 import { View } from 'react-native';
 import { RadioButton as RNRadioButton } from 'react-native-paper';
-import { RadioButtonsOption, RadioButtonsProps } from './types';
+import { clsx } from 'clsx';
+import { RadioButtonProps, RadioButtonsProps } from './types';
 import { Text } from '../../outputs';
 
 export const RadioButtons: React.FC<RadioButtonsProps> = ({
@@ -8,28 +9,38 @@ export const RadioButtons: React.FC<RadioButtonsProps> = ({
   disabled,
   loading,
   options,
+  value,
+  listDirection,
   ...rest
 }) => {
   return (
-    <RNRadioButton.Group onValueChange={onChange} {...rest}>
-      {options?.map((option) => (
-        <RadioButton
-          key={option.label}
-          disabled={disabled || loading}
-          {...option}
-        />
-      ))}
-    </RNRadioButton.Group>
+    <View {...rest}>
+      <RNRadioButton.Group value={value} onValueChange={onChange}>
+        <View
+          className={clsx(
+            listDirection === 'horizontal'
+              ? 'flex-row items-center gap-2'
+              : 'flex-column justify-center'
+          )}
+        >
+          {options.map((option) => (
+            <RadioButton
+              key={option.name}
+              disabled={disabled || loading}
+              {...option}
+            />
+          ))}
+        </View>
+      </RNRadioButton.Group>
+    </View>
   );
 };
 
-export const RadioButton: React.FC<
-  RadioButtonsOption & { disabled?: boolean }
-> = ({ label, ...rest }) => {
+export const RadioButton: React.FC<RadioButtonProps> = ({ name, ...rest }) => {
   return (
-    <View>
-      <Text>{label}</Text>
+    <View className={'flex-row items-center'}>
       <RNRadioButton {...rest} />
+      <Text className="mt-1">{name}</Text>
     </View>
   );
 };

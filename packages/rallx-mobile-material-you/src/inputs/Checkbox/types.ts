@@ -6,5 +6,6 @@ export type CheckBoxProps = ReactNativeComponentBase<{
   label?: string;
   color?: string;
   error?: string;
+  onChange?: (value: boolean) => void;
 }> &
   CommonInputComponentBase;

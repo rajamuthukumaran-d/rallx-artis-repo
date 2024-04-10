@@ -69,3 +69,14 @@ export const convertToInt = (value?: NumChar) => {
 };
 
 // -----------------------------------------------------------------------
+
+export const prefixZeroToInt = (value = 0, base = 10) => {
+  const zeros = base / 10;
+  let prefix = '';
+
+  for (let i = 0; i < zeros; i++) {
+    prefix += '0';
+  }
+
+  return value < base ? `${prefix}${value}` : value;
+};
