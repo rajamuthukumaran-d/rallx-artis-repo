@@ -1,28 +1,28 @@
-export type NumChar = string | number
+export type NumChar = string | number;
 
-export type DateString = string | Date
+export type DateString = string | Date;
 
 export type DateRange = {
-  startDate: DateString
-  endDate?: DateString
-}
+  startDate: DateString;
+  endDate?: DateString;
+};
 
 export type Period = {
-  start: DateString
-  end: DateString
-}
+  start?: DateString;
+  end?: DateString;
+};
 
 export type NumRange = {
-  min?: number
-  max?: number
-}
+  min?: number;
+  max?: number;
+};
 
 export type Range = {
-  min?: NumChar
-  max?: NumChar
-}
+  min?: NumChar;
+  max?: NumChar;
+};
 
 export type optionProps = {
-  id: any
-  name: string
-}
+  value: any;
+  name: string;
+};

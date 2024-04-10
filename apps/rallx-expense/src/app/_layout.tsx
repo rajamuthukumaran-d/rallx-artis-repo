@@ -1,4 +1,5 @@
 import 'reflect-metadata';
+import { enGB, registerTranslation } from 'react-native-paper-dates';
 import { Text, ThemeProvider } from 'rallx-mobile-material-you';
 import '../../global.css';
 import { Stack } from 'expo-router';
@@ -11,6 +12,8 @@ import {
 import { usePoppins } from 'react-native-hook';
 import { View, useColorScheme } from 'react-native';
 import { ThemeProvider as NavigationThemeProvider } from '@react-navigation/native';
+
+registerTranslation('en-GB', enGB);
 
 const Layout: React.FC = () => {
   const [isFontLoaded] = usePoppins();

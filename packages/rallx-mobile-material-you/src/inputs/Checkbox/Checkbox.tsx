@@ -4,29 +4,31 @@ import { CheckBoxProps } from './types';
 import { ErrorText, Text } from '../../outputs';
 import { useTheme } from '../../theme';
 
-const Checkbox: React.FC<CheckBoxProps> = ({
+export const Checkbox: React.FC<CheckBoxProps> = ({
   label,
   checked,
   loading,
   disabled,
   color,
   error,
+  onChange,
   ...rest
 }) => {
   const { colorScheme } = useTheme();
 
   return (
     <View>
-      {label && <Text>{label}</Text>}
-      <RNCheckbox
-        status={checked ? 'checked' : 'unchecked'}
-        disabled={loading || disabled}
-        color={error ? colorScheme.error : color}
-        {...rest}
-      />
+      <View className="flex-row items-center">
+        <RNCheckbox
+          status={checked ? 'checked' : 'unchecked'}
+          disabled={loading || disabled}
+          color={error ? colorScheme.error : color}
+          onPress={() => onChange && onChange(!checked)}
+          {...rest}
+        />
+        {label && <Text>{label}</Text>}
+      </View>
       <ErrorText error={error} />
     </View>
   );
 };
-
-export default Checkbox;

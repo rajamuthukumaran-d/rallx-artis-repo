@@ -11,4 +11,5 @@ export type StateCallback<t> = (value: t) => void | Dispatch<SetStateAction<t>>;
 export type CommonInputComponentBase = {
   loading?: boolean;
   disabled?: boolean;
+  name?: string;
 };
