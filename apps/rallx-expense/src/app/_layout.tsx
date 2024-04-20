@@ -10,7 +10,7 @@ import {
   reactNativePaperLight,
 } from 'rallx-purple-theme';
 import { usePoppins } from 'react-native-hook';
-import { View, useColorScheme } from 'react-native';
+import { useColorScheme, View } from 'react-native';
 import { ThemeProvider as NavigationThemeProvider } from '@react-navigation/native';
 
 registerTranslation('en-GB', enGB);
