@@ -1,4 +1,4 @@
-import { NumChar } from 'common-types';
+import { NumChar } from '@rallx-artis/common-types';
 import { LoanTypes } from '../constants/loan';
 import { Account } from '../entities/account';
 import { Category } from '../entities/category';

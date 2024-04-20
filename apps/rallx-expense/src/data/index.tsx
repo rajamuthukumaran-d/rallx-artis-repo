@@ -8,7 +8,7 @@ import React, {
 import { DataSource } from 'typeorm';
 import { AuthObject, useAuth } from '../context/Authendication';
 // import { MoneyLoader } from '../components/FullscreenLoader'
-import { ReactChild } from 'react-common-types';
+import { ReactChild } from '@rallx-artis/react-common-types';
 import { AccountController } from './controller/account';
 import { CategoryController } from './controller/category';
 import { ExpenseController } from './controller/expense';
@@ -17,7 +17,7 @@ import { Account } from './entities/account';
 import { Category } from './entities/category';
 import { Expense } from './entities/expense';
 import { Loan } from './entities/loan';
-import { logError } from 'common-functions';
+import { logError } from '@rallx-artis/common-functions';
 import { Text, View } from 'react-native';
 
 export type DataConn = {

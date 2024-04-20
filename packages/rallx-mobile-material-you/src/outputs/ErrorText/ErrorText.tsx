@@ -1,4 +1,4 @@
-import { ReactNativeComponentBase } from 'react-native-common-types';
+import { ReactNativeComponentBase } from '@rallx-artis/react-native-common-types';
 import { HelperText } from 'react-native-paper';
 
 export type ErrorTextProps = ReactNativeComponentBase<{

@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { TextField } from './TextField';
 import { InputFieldProps } from './types';
-import { numberFmt } from 'common-functions';
+import { numberFmt } from '@rallx-artis/common-functions';
 
 export const NumberField: React.FC<
   InputFieldProps & { isCurrency?: boolean }

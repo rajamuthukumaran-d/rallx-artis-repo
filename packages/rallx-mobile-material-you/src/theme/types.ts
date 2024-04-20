@@ -1,4 +1,4 @@
-import { ReactChild } from 'react-common-types';
-import { ThemeContextProps } from 'react-hooks';
+import { ReactChild } from '@rallx-artis/react-common-types';
+import { ThemeContextProps } from '@rallx-artis/react-hooks';
 
 export type ThemeProps = ThemeContextProps & ReactChild;

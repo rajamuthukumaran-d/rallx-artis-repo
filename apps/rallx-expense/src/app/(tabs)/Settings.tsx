@@ -1,4 +1,4 @@
-import { Text } from 'rallx-mobile-material-you';
+import { Text } from '@rallx-artis/rallx-mobile-material-you';
 import { PageContainer } from '../../components/Layouts';
 
 const Settings: React.FC = () => {

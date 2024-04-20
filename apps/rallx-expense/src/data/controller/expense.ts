@@ -7,7 +7,7 @@ import {
   calcTransaction,
   updateExistingTransaction,
 } from '../../utils/commonFunctions';
-import { convertToInt, genUUID, logError } from 'common-functions';
+import { convertToInt, genUUID, logError } from '@rallx-artis/common-functions';
 import {
   genPromise,
   Options,

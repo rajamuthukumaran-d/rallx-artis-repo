@@ -1,5 +1,5 @@
-import { CommonInputComponentBase } from 'react-common-types';
-import { ReactNativeComponentBase } from 'react-native-common-types';
+import { CommonInputComponentBase } from '@rallx-artis/react-common-types';
+import { ReactNativeComponentBase } from '@rallx-artis/react-native-common-types';
 
 export type CheckBoxProps = ReactNativeComponentBase<{
   checked?: boolean;

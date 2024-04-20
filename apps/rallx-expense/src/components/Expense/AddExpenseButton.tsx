@@ -1,5 +1,5 @@
 import { Link } from 'expo-router';
-import { FAB } from 'rallx-mobile-material-you';
+import { FAB } from '@rallx-artis/rallx-mobile-material-you';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 

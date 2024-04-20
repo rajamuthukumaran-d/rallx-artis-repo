@@ -5,7 +5,7 @@ import {
   PaperProvider,
   configureFonts,
 } from 'react-native-paper';
-import { ReactChild } from 'react-common-types';
+import { ReactChild } from '@rallx-artis/react-common-types';
 import { useTheme } from './useTheme';
 
 export const UIProvider: React.FC<ReactChild> = ({ children }) => {

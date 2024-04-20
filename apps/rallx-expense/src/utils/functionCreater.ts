@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { logError } from 'common-functions';
+import { logError } from '@rallx-artis/common-functions';
 import type { DataSource } from 'typeorm';
 
 export type Options<T = any> = {

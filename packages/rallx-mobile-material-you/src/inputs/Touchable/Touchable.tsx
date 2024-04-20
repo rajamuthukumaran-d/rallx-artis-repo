@@ -1,8 +1,8 @@
-import { CommonInputComponentBase } from 'react-common-types';
+import { CommonInputComponentBase } from '@rallx-artis/react-common-types';
 import {
   OnPressCallback,
   ReactNativeComponentBase,
-} from 'react-native-common-types';
+} from '@rallx-artis/react-native-common-types';
 import { TouchableRipple } from 'react-native-paper';
 
 export type TouchableProps = ReactNativeComponentBase & {

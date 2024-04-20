@@ -12,7 +12,7 @@ import {
   TextField,
   TimePickerField,
   TimePickerObject,
-} from 'rallx-mobile-material-you';
+} from '@rallx-artis/rallx-mobile-material-you';
 import { useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';

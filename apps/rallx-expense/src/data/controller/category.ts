@@ -1,7 +1,7 @@
 import { DataSource, Repository } from 'typeorm';
 import { RepoData } from '..';
 import { AuthObject } from '../../context/Authendication';
-import { logError } from 'common-functions';
+import { logError } from '@rallx-artis/common-functions';
 import {
   genPromise,
   insertTypeObject,

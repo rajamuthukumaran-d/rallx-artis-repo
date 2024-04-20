@@ -1,4 +1,4 @@
-import { ReactChild } from 'react-common-types';
+import { ReactChild } from '@rallx-artis/react-common-types';
 import type { GestureResponderEvent } from 'react-native';
 import type { ButtonProps as RNButtonProps } from 'react-native-paper';
 

@@ -1,6 +1,6 @@
-import { optionProps } from 'common-types';
-import { CommonInputComponentBase } from 'react-common-types';
-import { ReactNativeComponentBase } from 'react-native-common-types';
+import { optionProps } from '@rallx-artis/common-types';
+import { CommonInputComponentBase } from '@rallx-artis/react-common-types';
+import { ReactNativeComponentBase } from '@rallx-artis/react-native-common-types';
 
 export type SelectOption = optionProps & {
   icon?: string;

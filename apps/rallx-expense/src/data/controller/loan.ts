@@ -2,7 +2,7 @@ import { omit } from 'lodash';
 import { DataSource, Repository } from 'typeorm';
 import { RepoData } from '..';
 import { AuthObject } from '../../context/Authendication';
-import { convertToInt } from 'common-functions';
+import { convertToInt } from '@rallx-artis/common-functions';
 import {
   genPromise,
   Options,

@@ -1,4 +1,4 @@
-import { Text, useTheme } from 'rallx-mobile-material-you';
+import { Text, useTheme } from '@rallx-artis/rallx-mobile-material-you';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 

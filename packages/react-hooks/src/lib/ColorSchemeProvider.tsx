@@ -1,4 +1,4 @@
-import { ReactChild, StateCallback } from 'react-common-types';
+import { ReactChild, StateCallback } from '@rallx-artis/react-common-types';
 import { createContext, useContext, useState } from 'react';
 
 const ColorSchemeContext = createContext<{

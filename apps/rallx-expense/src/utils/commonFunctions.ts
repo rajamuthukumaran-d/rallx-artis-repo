@@ -1,7 +1,7 @@
-import { convertToInt } from 'common-functions';
+import { convertToInt } from '@rallx-artis/common-functions';
 import { ExpenseType } from '../data/constants/expense';
 import { ExpenseProcess } from '../data/interface/expense';
-import { NumChar } from 'common-types';
+import { NumChar } from '@rallx-artis/common-types';
 
 export const calcTransaction = (
   balance: NumChar,

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState, useContext } from 'react';
-import { ReactChild } from 'react-common-types';
+import { ReactChild } from '@rallx-artis/react-common-types';
 
 export type AuthObject = {
   uid: string;

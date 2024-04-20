@@ -1,6 +1,6 @@
 import 'reflect-metadata';
 import { enGB, registerTranslation } from 'react-native-paper-dates';
-import { Text, ThemeProvider } from 'rallx-mobile-material-you';
+import { Text, ThemeProvider } from '@rallx-artis/rallx-mobile-material-you';
 import '../../global.css';
 import { Stack } from 'expo-router';
 import {
@@ -8,8 +8,8 @@ import {
   LightTheme,
   reactNativePaperDark,
   reactNativePaperLight,
-} from 'rallx-purple-theme';
-import { usePoppins } from 'react-native-hook';
+} from '@rallx-artis/rallx-purple-theme';
+import { usePoppins } from '@rallx-artis/react-native-hook';
 import { useColorScheme, View } from 'react-native';
 import { ThemeProvider as NavigationThemeProvider } from '@react-navigation/native';
 

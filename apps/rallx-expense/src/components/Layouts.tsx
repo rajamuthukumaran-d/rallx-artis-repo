@@ -1,6 +1,6 @@
-import { Text } from 'rallx-mobile-material-you';
+import { Text } from '@rallx-artis/rallx-mobile-material-you';
 import React from 'react';
-import { ReactChild } from 'react-common-types';
+import { ReactChild } from '@rallx-artis/react-common-types';
 import { View } from 'react-native';
 
 export const PageContainer: React.FC<ReactChild & { title: string }> = ({
