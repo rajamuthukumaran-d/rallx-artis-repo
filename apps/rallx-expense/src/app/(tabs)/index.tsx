@@ -33,7 +33,9 @@ const Expense: React.FC = () => {
       <ScrollView className="m-4 mb-48">
         <Text>Account</Text>
         <Button onPress={() => {}}>Click me</Button>
-        <Link href="AddExpense">Add Expense</Link>
+        <Link href="AddExpense" className="text-white">
+          Add Expense
+        </Link>
 
         <TextField
           value={avalue}

@@ -1,5 +1,5 @@
 import { Text } from '@rallx-artis/rallx-mobile-material-you';
-import { PageContainer } from '../../components/Layouts';
+import { PageContainer } from '../../components/ScreenLayouts';
 
 const Settings: React.FC = () => {
   return (
