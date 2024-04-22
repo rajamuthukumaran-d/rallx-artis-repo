@@ -14,14 +14,15 @@ const Header: React.FC = () => {
       <Text
         style={{
           color: colorScheme.secondary,
+          fontFamily: 'Montserrat_medium',
         }}
-        className="text-3xl"
+        className="text-4xl"
       >
         Rallx
       </Text>
       <View className="items-end">
         <Text>Rajamuthukumaran D</Text>
-        <Text style={{ color: colorScheme.primary }}>10,00,00,000</Text>
+        <Text style={{ color: colorScheme.primary }}>₹ 10,00,00,000</Text>
       </View>
     </View>
   );

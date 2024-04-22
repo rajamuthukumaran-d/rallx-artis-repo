@@ -9,17 +9,18 @@ import {
   reactNativePaperDark,
   reactNativePaperLight,
 } from '@rallx-artis/rallx-purple-theme';
-import { usePoppins } from '@rallx-artis/react-native-hook';
+import { useMontserrat } from '@rallx-artis/react-native-hook';
 import { useColorScheme, View } from 'react-native';
 import { ThemeProvider as NavigationThemeProvider } from '@react-navigation/native';
+import DataProvider from '../data';
 
 registerTranslation('en-GB', enGB);
 
 const Layout: React.FC = () => {
-  const [isFontLoaded] = usePoppins();
+  const [isMontserratFontLoaded] = useMontserrat();
   const colorScheme = useColorScheme();
 
-  if (!isFontLoaded) {
+  if (!isMontserratFontLoaded) {
     return (
       <View>
         <Text>Loading...</Text>
@@ -28,22 +29,24 @@ const Layout: React.FC = () => {
   }
 
   return (
-    <NavigationThemeProvider
-      value={colorScheme === 'dark' ? DarkTheme : LightTheme}
-    >
-      <ThemeProvider
-        theme={{
-          dark: reactNativePaperDark,
-          light: reactNativePaperLight,
-        }}
-        fontFamily="poppins"
+    <DataProvider>
+      <NavigationThemeProvider
+        value={colorScheme === 'dark' ? DarkTheme : LightTheme}
       >
-        <Stack>
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          <Stack.Screen name="(models)" options={{ headerShown: false }} />
-        </Stack>
-      </ThemeProvider>
-    </NavigationThemeProvider>
+        <ThemeProvider
+          theme={{
+            dark: reactNativePaperDark,
+            light: reactNativePaperLight,
+          }}
+          fontFamily="Montserrat"
+        >
+          <Stack>
+            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+            <Stack.Screen name="(models)" options={{ headerShown: false }} />
+          </Stack>
+        </ThemeProvider>
+      </NavigationThemeProvider>
+    </DataProvider>
   );
 };
 
