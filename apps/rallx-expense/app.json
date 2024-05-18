@@ -2,7 +2,8 @@
   "expo": {
     "name": "RallxExpense",
     "slug": "rallx-expense",
-    "scheme": "rallx-expense",
+    "scheme": "io.rallx.expense",
+    "description": "App to manage income and expense",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -23,7 +24,8 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#FFFFFF"
-      }
+      },
+      "permissions": ["WRITE_EXTERNAL_STORAGE", "READ_EXTERNAL_STORAGE"]
     },
     "web": {
       "favicon": "./assets/favicon.png",
