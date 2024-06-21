@@ -71,10 +71,7 @@ export class CategoryController {
     );
   };
 
-  removeCategory = async (
-    data: Category,
-    options?: Options
-  ): Promise<unknown> => {
+  removeCategory = async (data: Category, options?: Options): Promise<any> => {
     try {
       const expWithCat = await this.conn
         .getRepository(Expense)

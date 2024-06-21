@@ -7,7 +7,7 @@ import { FAB as RNFAB } from 'react-native-paper';
 
 export type FABProps = ReactNativeComponentBase<{
   icon?: any;
-  variant?: 'primary' | 'secondary';
+  variant?: 'primary' | 'secondary' | 'tertiary' | 'surface';
   onPress?: OnPressCallback;
   onLongPress?: OnPressCallback;
   color?: string;

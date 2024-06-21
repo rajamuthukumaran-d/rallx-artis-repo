@@ -1,4 +1,3 @@
-import 'reflect-metadata';
 import { enGB, registerTranslation } from 'react-native-paper-dates';
 import { Text, ThemeProvider } from '@rallx-artis/rallx-mobile-material-you';
 import '../../global.css';

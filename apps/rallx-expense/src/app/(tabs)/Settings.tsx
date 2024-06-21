@@ -1,17 +1,33 @@
-import { Text } from '@rallx-artis/rallx-mobile-material-you';
+import { MenuButton } from '@rallx-artis/rallx-mobile-material-you';
 import { PageContainer } from '../../components/ScreenLayouts';
-import { Link } from 'expo-router';
-import { MaterialIcons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
+import { Entypo } from '@expo/vector-icons';
+import { View } from 'react-native';
 
 const Settings: React.FC = () => {
+  const router = useRouter();
+
   return (
     <PageContainer title="Settings">
-      <Link href="AddCategory">
-        <>
-          <MaterialIcons name="category" size={24} color="black" />
-          <Text className="text-xl">Category</Text>
-        </>
-      </Link>
+      <View className="gap-4 mt-8">
+        <MenuButton
+          title="Category"
+          icon="category"
+          onPress={() => router.push('AddCategory')}
+        />
+        <MenuButton
+          title="Data"
+          iconComponent={Entypo}
+          icon="database"
+          onPress={() => router.push('AddCategory')}
+        />
+        <MenuButton
+          title="Error Logs"
+          iconComponent={Entypo}
+          icon="bug"
+          onPress={() => router.push('AddCategory')}
+        />
+      </View>
     </PageContainer>
   );
 };

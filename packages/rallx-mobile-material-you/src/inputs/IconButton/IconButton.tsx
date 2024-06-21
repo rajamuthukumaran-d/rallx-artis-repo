@@ -1,33 +1,45 @@
 import React from 'react';
-import { Button as RNButton } from 'react-native-paper';
-import type { ButtonProps } from './types';
+import { IconButton as RNIconButton } from 'react-native-paper';
+import { useTheme } from '../../theme';
+import {
+  OnPressCallback,
+  ReactNativeComponentBase,
+} from '@rallx-artis/react-native-common-types';
+import { CommonInputComponentBase } from '@rallx-artis/react-common-types';
 
-const varientConvertion = {
-  transparent: 'text',
-  outlined: 'outlined',
+export type IconButtonProps = ReactNativeComponentBase<{
+  icon: string;
+  color?: string;
+  size?: number;
+  variant?: 'transparent' | 'solid';
+  onPress?: OnPressCallback;
+}> &
+  CommonInputComponentBase;
+
+const ICON_BUTTON_MODE = {
+  transparent: undefined,
   solid: 'contained',
-  floating: 'elevated',
-  secondary: 'contained-tonal',
 } as const;
 
-export const Button: React.FC<ButtonProps> = ({
-  children,
-  title,
-  rightIcon,
-  leftIcon,
-  variant,
+export const IconButton: React.FC<IconButtonProps> = ({
+  icon,
+  color,
+  size,
+  variant = 'transparent',
+  disabled,
+  loading,
   ...rest
 }) => {
-  const icon = rightIcon ?? leftIcon;
-  const iconDirection = rightIcon ? '' : '';
+  const { colorScheme } = useTheme();
 
   return (
-    <RNButton
+    <RNIconButton
+      disabled={disabled || loading}
+      mode={ICON_BUTTON_MODE[variant]}
       icon={icon}
-      mode={variant ? varientConvertion[variant] : 'contained'}
+      iconColor={color || colorScheme.onSurface}
+      size={size || 24}
       {...rest}
-    >
-      {title || children}
-    </RNButton>
+    />
   );
 };
