@@ -146,7 +146,6 @@ export const FormRadioGroup: React.FC<
           name={name}
           value={value}
           onChange={(value) => onChange(value)}
-          error={get(errors, `${name}.message`)}
           {...rest}
         />
       )}

@@ -20,7 +20,7 @@ export type FormFieldCommonProps<T extends FieldValues = any> = {
     RegisterOptions,
     'valueAsNumber' | 'valueAsDate' | 'setValueAs'
   >;
-  errors?: FieldErrors<T>;
+  errors?: FieldErrors['root'][];
   isRequired?: boolean;
 };
 

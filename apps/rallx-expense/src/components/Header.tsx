@@ -1,4 +1,4 @@
-import { Text, useTheme } from 'rallx-mobile-material-you';
+import { Text, useTheme } from '@rallx-artis/rallx-mobile-material-you';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -8,20 +8,30 @@ const Header: React.FC = () => {
 
   return (
     <View
-      className="px-4 mb-6 h-20 flex-row justify-between items-center"
-      style={{ backgroundColor: colorScheme.background, top }}
+      style={{
+        paddingTop: top,
+        backgroundColor: colorScheme.background,
+      }}
     >
-      <Text
+      <View
+        className="p-4 flex-row justify-between items-center"
         style={{
-          color: colorScheme.secondary,
+          backgroundColor: colorScheme.background,
         }}
-        className="text-3xl"
       >
-        Rallx
-      </Text>
-      <View className="items-end">
-        <Text>Rajamuthukumaran D</Text>
-        <Text style={{ color: colorScheme.primary }}>10,00,00,000</Text>
+        <Text
+          style={{
+            color: colorScheme.secondary,
+            fontFamily: 'Montserrat_medium',
+          }}
+          className="text-4xl"
+        >
+          Rallx
+        </Text>
+        <View className="items-end">
+          <Text>Rajamuthukumaran D</Text>
+          <Text style={{ color: colorScheme.primary }}>₹ 10,00,00,000</Text>
+        </View>
       </View>
     </View>
   );

@@ -1,3 +1,5 @@
+import 'reflect-metadata';
+import 'react-native-get-random-values';
 import { registerRootComponent } from 'expo';
 
 import { ExpoRoot } from 'expo-router';

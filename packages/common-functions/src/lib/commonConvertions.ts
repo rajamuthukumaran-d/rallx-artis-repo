@@ -1,4 +1,4 @@
-import { NumChar } from 'common-types';
+import { NumChar } from '@rallx-artis/common-types';
 
 // -----------------------------------------------------------------------
 export type CurrencyProps = (

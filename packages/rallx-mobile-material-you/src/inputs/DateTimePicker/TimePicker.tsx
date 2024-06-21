@@ -4,7 +4,7 @@ import React, { useMemo, useState } from 'react';
 import { TimePickerFieldProps, TimePickerObject } from './types';
 import { TextInput } from 'react-native-paper';
 import { ErrorText } from '../../outputs';
-import { prefixZeroToInt } from 'common-functions';
+import { prefixZeroToInt } from '@rallx-artis/common-functions';
 import { isEmpty } from 'lodash';
 
 export const TimePickerField: React.FC<TimePickerFieldProps> = ({

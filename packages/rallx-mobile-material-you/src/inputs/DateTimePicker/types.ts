@@ -1,6 +1,6 @@
-import { DateRange } from 'common-types';
-import { CommonInputComponentBase } from 'react-common-types';
-import { ReactNativeComponentBase } from 'react-native-common-types';
+import { DateRange } from '@rallx-artis/common-types';
+import { CommonInputComponentBase } from '@rallx-artis/react-common-types';
+import { ReactNativeComponentBase } from '@rallx-artis/react-native-common-types';
 
 export type DatePickerFieldProps = ReactNativeComponentBase<{
   value?: Date;

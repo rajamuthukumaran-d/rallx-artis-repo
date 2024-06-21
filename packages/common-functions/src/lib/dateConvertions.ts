@@ -1,5 +1,5 @@
-import dayjs from 'dayjs';
-import { DateString } from 'common-types';
+import * as dayjs from 'dayjs';
+import { DateString } from '@rallx-artis/common-types';
 
 // -----------------------------------------------------------------------
 

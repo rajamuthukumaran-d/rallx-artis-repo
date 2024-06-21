@@ -1,13 +1,6 @@
-import React, { useEffect, useMemo, useState, useContext } from 'react';
-import { ReactChild } from 'react-common-types';
-
-export type AuthObject = {
-  uid: string;
-  name?: string;
-  email?: string;
-  isAuthendicated: boolean;
-  isCheckingAuth: boolean;
-};
+import React, { useContext, useEffect, useMemo, useState } from 'react';
+import { ReactChild } from '@rallx-artis/react-common-types';
+import { AuthObject } from '@rallx-artis/rallx-expense-data';
 
 const Auth = React.createContext<AuthObject>({
   uid: '',

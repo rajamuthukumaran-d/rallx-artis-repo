@@ -1,1 +1,3 @@
-export * from './poppins';
+export * from './Poppins';
+export * from './Montserrat';
+export * from './Inter';

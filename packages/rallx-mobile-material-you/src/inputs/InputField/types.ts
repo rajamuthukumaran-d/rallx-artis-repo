@@ -1,6 +1,6 @@
-import type { CommonInputComponentBase } from 'react-common-types';
+import type { CommonInputComponentBase } from '@rallx-artis/react-common-types';
 import type { KeyboardType } from 'react-native';
-import type { ReactNativeComponentBase } from 'react-native-common-types';
+import type { ReactNativeComponentBase } from '@rallx-artis/react-native-common-types';
 
 export type InputFieldProps = ReactNativeComponentBase<{
   type?: 'outlined' | 'flat';

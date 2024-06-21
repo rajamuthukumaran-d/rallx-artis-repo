@@ -1,6 +1,6 @@
-import { Text } from 'rallx-mobile-material-you';
+import { Text } from '@rallx-artis/rallx-mobile-material-you';
 import { View } from 'react-native';
-import { PageContainer } from '../../components/Layouts';
+import { PageContainer } from '../../components/ScreenLayouts';
 
 const Budget: React.FC = () => {
   return (

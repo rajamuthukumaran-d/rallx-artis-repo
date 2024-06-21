@@ -1,6 +1,6 @@
-import { ColorScheme, Fonts, ThemeMode } from 'common-types';
+import { ColorScheme, Fonts, ThemeMode } from '@rallx-artis/common-types';
 import { createContext, memo, useContext, useEffect, useState } from 'react';
-import { ReactChild, StateCallback } from 'react-common-types';
+import { ReactChild, StateCallback } from '@rallx-artis/react-common-types';
 
 export type ThemeContextProps = {
   theme?: {

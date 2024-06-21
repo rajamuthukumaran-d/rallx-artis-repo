@@ -1,6 +1,6 @@
-import { CommonInputComponentBase } from 'react-common-types';
+import { CommonInputComponentBase } from '@rallx-artis/react-common-types';
 import { View } from 'react-native';
-import { ReactNativeComponentBase } from 'react-native-common-types';
+import { ReactNativeComponentBase } from '@rallx-artis/react-native-common-types';
 import { Switch as RNSwitch } from 'react-native-paper';
 import { Text } from '../../outputs';
 

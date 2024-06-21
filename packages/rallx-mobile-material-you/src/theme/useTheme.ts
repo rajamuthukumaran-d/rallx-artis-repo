@@ -1,4 +1,4 @@
-import { useTheme as useThemeCommonFN } from 'react-hooks';
+import { useTheme as useThemeCommonFN } from '@rallx-artis/react-hooks';
 import { useColorScheme } from 'react-native';
 import { MD3DarkTheme, MD3LightTheme } from 'react-native-paper';
 
