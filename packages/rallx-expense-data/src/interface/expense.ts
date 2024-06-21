@@ -1,4 +1,4 @@
-import dayjs from 'dayjs';
+import * as dayjs from 'dayjs';
 import { DateRange, DateString, Range } from '@rallx-artis/common-types';
 import { ExpenseType } from '../constants/expense';
 import { Account } from '../entities/account';

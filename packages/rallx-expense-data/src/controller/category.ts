@@ -1,15 +1,10 @@
 import { DataSource, Repository } from 'typeorm';
-import { RepoData } from '..';
-import { AuthObject } from '../../context/Authendication';
 import { logError } from '@rallx-artis/common-functions';
-import {
-  genPromise,
-  insertTypeObject,
-  Options,
-} from '../../utils/functionCreater';
 import { Category } from '../entities/category';
 import { Expense } from '../entities/expense';
 import { CategoryData } from '../interface/category';
+import { AuthObject, RepoData } from '../interface/common';
+import { Options, genPromise, insertTypeObject } from '../utils';
 
 export enum DeleteError {
   'EXP_EXIST' = 'EXP_EXIST',

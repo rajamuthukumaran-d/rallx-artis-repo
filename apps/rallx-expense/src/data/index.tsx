@@ -6,34 +6,26 @@ import React, {
   useState,
 } from 'react';
 import { DataSource } from 'typeorm';
-import { AuthObject, useAuth } from '../context/Authendication';
+import { useAuth } from '../context/Authendication';
 // import { MoneyLoader } from '../components/FullscreenLoader'
 import { ReactChild } from '@rallx-artis/react-common-types';
-import { AccountController } from './controller/account';
-import { CategoryController } from './controller/category';
-import { ExpenseController } from './controller/expense';
-import { LoanController } from './controller/loan';
-import { Account } from './entities/account';
-import { Category } from './entities/category';
-import { Expense } from './entities/expense';
-import { Loan } from './entities/loan';
+import {
+  Account,
+  AccountController,
+  Category,
+  CategoryController,
+  DataConn,
+  Expense,
+  ExpenseController,
+  Loan,
+  LoanController,
+  RepoData,
+} from '@rallx-artis/rallx-expense-data';
 import { logError } from '@rallx-artis/common-functions';
 import { Text, View } from 'react-native';
+import * as SQLite from 'expo-sqlite/legacy';
 
-export type DataConn = {
-  accountRepo: AccountController;
-  expenseRepo: ExpenseController;
-  loanRepo: LoanController;
-  categoryRepo: CategoryController;
-  conn: DataSource | null;
-};
-
-export type RepoData = {
-  conn: DataSource;
-  authInfo: AuthObject;
-};
-
-const DataConn = React.createContext<DataConn>({} as DataConn);
+const DataConnContext = React.createContext<DataConn>({} as DataConn);
 
 const DataProvider: React.FC<ReactChild> = ({
   children,
@@ -52,10 +44,9 @@ const DataProvider: React.FC<ReactChild> = ({
   const connect = useCallback(async () => {
     try {
       const res = new DataSource({
-        type: 'better-sqlite3',
+        type: 'expo',
         database: `rallx_expense.db`,
-        // eslint-disable-next-line global-require
-        driver: require('better-sqlite3'),
+        driver: SQLite,
         entities: [Account, Expense, Loan, Category],
         synchronize: true,
         logging: true,
@@ -104,11 +95,15 @@ const DataProvider: React.FC<ReactChild> = ({
     );
   }
 
-  return <DataConn.Provider value={repos!}>{children}</DataConn.Provider>;
+  return (
+    <DataConnContext.Provider value={repos!}>
+      {children}
+    </DataConnContext.Provider>
+  );
 };
 
 export const useDatabase = () => {
-  const conn = useContext(DataConn);
+  const conn = useContext(DataConnContext);
 
   return conn;
 };

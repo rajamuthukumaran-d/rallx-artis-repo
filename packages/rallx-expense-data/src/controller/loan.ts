@@ -1,18 +1,13 @@
 import { omit } from 'lodash';
 import { DataSource, Repository } from 'typeorm';
-import { RepoData } from '..';
-import { AuthObject } from '../../context/Authendication';
 import { convertToInt } from '@rallx-artis/common-functions';
-import {
-  genPromise,
-  Options,
-  insertTypeObject,
-} from '../../utils/functionCreater';
 import { loanType } from '../constants/loan';
 import { Account } from '../entities/account';
 import { Category } from '../entities/category';
 import { Loan } from '../entities/loan';
 import { LoanData, LoanFilter } from '../interface/loan';
+import { AuthObject, RepoData } from '../interface/common';
+import { Options, genPromise, insertTypeObject } from '../utils';
 
 export class LoanController {
   private repo: Repository<Loan>;

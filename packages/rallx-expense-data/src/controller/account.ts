@@ -1,9 +1,8 @@
 import { DataSource, Repository } from 'typeorm';
-import { RepoData } from '..';
-import { AuthObject } from '../../context/Authendication';
-import { genPromise, Options } from '../../utils/functionCreater';
 import { Account } from '../entities/account';
 import { AccountData } from '../interface/account';
+import { AuthObject, RepoData } from '../interface/common';
+import { Options, genPromise } from '../utils';
 
 export class AccountController {
   private repo: Repository<Account>;

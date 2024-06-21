@@ -19,6 +19,9 @@
         "packages/common-functions/src/index.ts"
       ],
       "@rallx-artis/common-types": ["packages/common-types/src/index.ts"],
+      "@rallx-artis/rallx-expense-data": [
+        "packages/rallx-expense-data/src/index.ts"
+      ],
       "@rallx-artis/rallx-mobile-material-you": [
         "packages/rallx-mobile-material-you/src/index.ts"
       ],

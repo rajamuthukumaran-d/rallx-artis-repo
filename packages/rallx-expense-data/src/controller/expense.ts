@@ -1,18 +1,8 @@
-import { isEmpty, omit } from 'lodash';
-import dayjs from 'dayjs';
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { isEmpty, omit, update } from 'lodash';
+import * as dayjs from 'dayjs';
 import { Repository, Between, DataSource } from 'typeorm';
-import { RepoData } from '..';
-import { AuthObject } from '../../context/Authendication';
-import {
-  calcTransaction,
-  updateExistingTransaction,
-} from '../../utils/commonFunctions';
 import { convertToInt, genUUID, logError } from '@rallx-artis/common-functions';
-import {
-  genPromise,
-  Options,
-  insertTypeObject,
-} from '../../utils/functionCreater';
 import { ExpenseType } from '../constants/expense';
 import { Account } from '../entities/account';
 import { Category } from '../entities/category';
@@ -26,6 +16,14 @@ import {
   UpdateTransaction,
   ExpenseProcess,
 } from '../interface/expense';
+import { AuthObject, RepoData } from '../interface/common';
+import {
+  Options,
+  calcTransaction,
+  genPromise,
+  insertTypeObject,
+  updateExistingTransaction,
+} from '../utils';
 
 export class ExpenseController {
   private repo: Repository<Expense>;
@@ -519,19 +517,23 @@ export class ExpenseController {
         transaction: convertToInt(data.transaction),
       };
 
-      if (account && data?.account) updates.account = account;
-      else updates.account = null;
+      const hasAccount = account && data?.account;
+      const hasLoan = loan && data?.loan;
+      const hasTransferAccount = transfer_account && data?.transfer_account;
+      const hasTransferLoan = transfer_loan && data?.transfer_loan;
 
-      if (transfer_account && data?.transfer_account)
-        updates.transfer_account = transfer_account;
-      else updates.transfer_account = null;
+      update(updates, 'updates.account', () => (hasAccount ? account : null));
+      update(updates, 'updates.loan', () => (hasLoan ? loan : null));
 
-      if (loan && data?.loan) updates.loan = loan;
-      else updates.loan = null;
-
-      if (transfer_loan && data?.transfer_loan)
-        updates.transfer_loan = transfer_loan;
-      else updates.transfer_loan = null;
+      //!! probably need to be removed --------------------------------
+      //!! NOTE: Going to remove transfer account and load
+      update(updates, 'updates.transfer_account', () =>
+        hasTransferAccount ? transfer_account : null
+      );
+      update(updates, 'updates.transfer_loan', () =>
+        hasTransferLoan ? transfer_loan : null
+      );
+      //!! ------------------------------------------------------------
 
       const updateNewChanges = () => this.repo.update({ id: data.id }, updates);
 
