@@ -13,6 +13,8 @@ import { useColorScheme, View } from 'react-native';
 import { ThemeProvider as NavigationThemeProvider } from '@react-navigation/native';
 import DataProvider from '../data';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 registerTranslation('en-GB', enGB);
 
@@ -30,24 +32,34 @@ const Layout: React.FC = () => {
 
   return (
     <SafeAreaProvider>
-      <DataProvider>
-        <NavigationThemeProvider
-          value={colorScheme === 'dark' ? DarkTheme : LightTheme}
-        >
-          <ThemeProvider
-            theme={{
-              dark: reactNativePaperDark,
-              light: reactNativePaperLight,
-            }}
-            fontFamily="Montserrat"
-          >
-            <Stack>
-              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-              <Stack.Screen name="(models)" options={{ headerShown: false }} />
-            </Stack>
-          </ThemeProvider>
-        </NavigationThemeProvider>
-      </DataProvider>
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <BottomSheetModalProvider>
+          <DataProvider>
+            <NavigationThemeProvider
+              value={colorScheme === 'dark' ? DarkTheme : LightTheme}
+            >
+              <ThemeProvider
+                theme={{
+                  dark: reactNativePaperDark,
+                  light: reactNativePaperLight,
+                }}
+                fontFamily="Montserrat"
+              >
+                <Stack>
+                  <Stack.Screen
+                    name="(tabs)"
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="(models)"
+                    options={{ headerShown: false }}
+                  />
+                </Stack>
+              </ThemeProvider>
+            </NavigationThemeProvider>
+          </DataProvider>
+        </BottomSheetModalProvider>
+      </GestureHandlerRootView>
     </SafeAreaProvider>
   );
 };

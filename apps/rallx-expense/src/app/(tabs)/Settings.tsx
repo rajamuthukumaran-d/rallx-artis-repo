@@ -3,12 +3,15 @@ import { PageContainer } from '../../components/ScreenLayouts';
 import { useRouter } from 'expo-router';
 import { Entypo } from '@expo/vector-icons';
 import { View } from 'react-native';
+import PageTitle from '../../components/PageTitle';
 
 const Settings: React.FC = () => {
   const router = useRouter();
 
   return (
-    <PageContainer title="Settings">
+    <PageContainer>
+      <PageTitle>Settings</PageTitle>
+
       <View className="gap-4 mt-8">
         <MenuButton
           title="Category"

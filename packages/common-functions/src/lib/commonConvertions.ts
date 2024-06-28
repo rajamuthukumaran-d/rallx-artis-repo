@@ -7,7 +7,7 @@ export type CurrencyProps = (
     type?: 'INR' | 'USD' | string;
     zeroOnNull?: boolean;
   }
-) => string | null;
+) => string;
 export const currency: CurrencyProps = (cur, config) => {
   const { type = 'INR', zeroOnNull = true } = config || {};
   const curType = type !== 'INR' ? 'en-US' : 'en-IN';
@@ -27,7 +27,7 @@ export const currency: CurrencyProps = (cur, config) => {
     }).format(0);
   }
 
-  return null;
+  return '';
 };
 
 // -----------------------------------------------------------------------

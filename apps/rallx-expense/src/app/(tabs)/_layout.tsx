@@ -9,7 +9,6 @@ import { withLayoutContext } from 'expo-router';
 
 import { createMaterialBottomTabNavigator } from 'react-native-paper/react-navigation';
 import Header from '../../components/Header';
-import AddExpenseButton from '../../components/Expense/AddExpenseButton';
 
 const { Navigator } = createMaterialBottomTabNavigator();
 
@@ -26,16 +25,16 @@ const Layout: React.FC = () => {
             title: 'Expense',
             headerShown: false,
             tabBarIcon: ({ color }: never) => (
-              <FontAwesome5 name="money-bill-wave" size={24} color={color} />
+              <Entypo name="wallet" size={24} color={color} />
             ),
           }}
         />
         <Tabs.Screen
-          name="Accounts"
+          name="Money"
           options={{
-            title: 'Accounts',
+            title: 'Funds',
             tabBarIcon: ({ color }: never) => (
-              <Entypo name="wallet" size={24} color={color} />
+              <FontAwesome5 name="money-bill-wave" size={24} color={color} />
             ),
           }}
         />
@@ -62,7 +61,6 @@ const Layout: React.FC = () => {
           }}
         />
       </Tabs>
-      <AddExpenseButton />
     </>
   );
 };

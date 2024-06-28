@@ -1,8 +1,14 @@
-import { useMemo, useState } from 'react';
-import { List, Modal, Portal, TextInput, Checkbox } from 'react-native-paper';
-import { FlatList, TouchableOpacity, View } from 'react-native';
+import { useCallback, useMemo, useRef } from 'react';
+import {
+  List,
+  Portal,
+  TextInput,
+  Checkbox,
+  TouchableRipple,
+} from 'react-native-paper';
+import { ListRenderItem, Platform, View } from 'react-native';
+import BottomSheet, { BottomSheetFlatList } from '@gorhom/bottom-sheet';
 import { take } from 'lodash';
-// import { Touchable } from '../Touchable';
 import { useTheme } from '../../theme';
 import { SelectEntry, SelectOption, SelectProps } from './types';
 import { ErrorText } from '../../outputs';
@@ -20,52 +26,64 @@ export const Select: React.FC<SelectProps> = ({
   unmountErrorWhenNoErrors,
   ...rest
 }) => {
-  const [showPopup, setShowPopup] = useState(false);
   const { colorScheme } = useTheme();
+  const bottomSheetRef = useRef<BottomSheet>(null);
 
-  const formattedValue = useMemo(() => {
+  const formattedValue: string = useMemo(() => {
     if (isMultiSelection) {
-      const data = take(value, 3).map((i: any) => i?.name);
-      const moreValues = value?.length - 3;
+      const data = take(value, 3).map((i: any) =>
+        options?.find((f) => f.id === i)
+      );
+      const moreValues = (value || [])?.length - 3;
       const moreValueLabel = `${moreValues > 0 ? ` +${moreValues}` : ''}`;
 
       return `${data.join(', ')}${moreValueLabel}`;
     }
 
-    return value?.name;
-  }, [value, isMultiSelection]);
+    return options?.find((f) => f.id === value)?.name || '';
+  }, [isMultiSelection, options, value]);
 
   const handleChange = (selectedValue: SelectOption) => {
     if (!onChange) return;
 
     if (isMultiSelection) {
-      if (
-        value?.length &&
-        value.find((f: SelectOption) => f.value === selectedValue.value)
-      ) {
-        onChange(
-          value.filter(
-            (item: SelectOption) => item.value !== selectedValue.value
-          )
-        );
+      if (value?.length && value.find((f) => f === selectedValue.id)) {
+        onChange(value.filter((item) => item !== selectedValue.id));
       } else {
-        onChange([...(value || []), selectedValue]);
+        onChange([...(value || []), selectedValue?.id]);
       }
     } else {
-      onChange(selectedValue);
+      onChange(selectedValue?.id);
     }
 
-    !isMultiSelection && setShowPopup(false);
+    !isMultiSelection && bottomSheetRef.current?.close();
   };
+
+  const openPopup = () => bottomSheetRef.current?.snapToPosition('50%');
+
+  const renderItem: ListRenderItem<SelectOption> = useCallback(
+    ({ item }) => (
+      <Entry
+        key={item.id}
+        data={item}
+        onChange={handleChange}
+        isMultiSelection={isMultiSelection}
+        value={value}
+      />
+    ),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [isMultiSelection, value]
+  );
 
   return (
     <View>
-      <TouchableOpacity
+      <TouchableRipple
         disabled={disabled || loading || !options?.length}
-        onPress={() => setShowPopup(true)}
+        onPress={openPopup}
         {...rest}
       >
         <TextInput
+          onPress={Platform.OS === 'ios' ? openPopup : undefined}
           label={label}
           value={formattedValue}
           editable={false}
@@ -79,32 +97,26 @@ export const Select: React.FC<SelectProps> = ({
             )
           }
         />
-      </TouchableOpacity>
+      </TouchableRipple>
       <Portal>
-        <Modal
-          visible={showPopup}
-          onDismiss={() => setShowPopup(false)}
-          contentContainerStyle={{
+        <BottomSheet
+          ref={bottomSheetRef}
+          enablePanDownToClose
+          index={-1}
+          snapPoints={['25%', '50%', '75%']}
+          backgroundStyle={{
             backgroundColor: colorScheme.background,
-            margin: 20,
-            maxHeight: '70%',
+          }}
+          handleIndicatorStyle={{
+            backgroundColor: colorScheme.primaryContainer,
           }}
         >
-          <View>
-            <FlatList
-              data={options}
-              renderItem={({ item, index }) => (
-                <Entry
-                  key={index}
-                  data={item}
-                  onChange={handleChange}
-                  isMultiSelection={isMultiSelection}
-                  selectedValue={value}
-                />
-              )}
-            />
-          </View>
-        </Modal>
+          <BottomSheetFlatList
+            data={options}
+            keyExtractor={(data) => data.id}
+            renderItem={renderItem}
+          />
+        </BottomSheet>
       </Portal>
 
       <ErrorText
@@ -118,24 +130,24 @@ export const Select: React.FC<SelectProps> = ({
 const Entry: React.FC<SelectEntry> = ({
   data,
   onChange,
-  selectedValue,
+  value,
   isMultiSelection,
 }) => {
   const { colorScheme } = useTheme();
   const isSelected = useMemo(() => {
     if (isMultiSelection) {
-      return !!selectedValue?.find((f: SelectOption) => f.value === data.value);
+      return !!value?.find((f) => f === data.id);
     }
 
-    return selectedValue?.value === data.value;
-  }, [isMultiSelection, selectedValue, data.value]);
+    return value === data.id;
+  }, [isMultiSelection, value, data.id]);
 
   return (
     <List.Item
       className="px-5"
       title={data.name}
       onPress={() => onChange(data)}
-      left={() => <List.Icon icon="folder" />}
+      left={() => <EntryIcon icon={data.icon} />}
       style={{
         backgroundColor: isSelected ? colorScheme.primaryContainer : undefined,
       }}
@@ -146,4 +158,10 @@ const Entry: React.FC<SelectEntry> = ({
       }
     />
   );
+};
+
+const EntryIcon: React.FC<{ icon?: string }> = ({ icon }) => {
+  if (!icon) return null;
+
+  return <List.Icon icon={icon} />;
 };

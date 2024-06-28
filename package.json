@@ -48,6 +48,7 @@
   "dependencies": {
     "@expo/metro-config": "~0.18.7",
     "@expo/metro-runtime": "~3.2.1",
+    "@gorhom/bottom-sheet": "^4.6.3",
     "@react-navigation/native": "^6.1.17",
     "@types/lodash": "^4.17.0",
     "clsx": "^2.1.0",

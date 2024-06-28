@@ -11,6 +11,7 @@ const Layout = () => {
     >
       <Stack.Screen name="AddExpense" options={{ title: 'Add Expense' }} />
       <Stack.Screen name="AddCategory" options={{ title: 'Add Category' }} />
+      <Stack.Screen name="AddAccount" options={{ title: 'Add Account' }} />
     </Stack>
   );
 };

@@ -63,10 +63,12 @@ export const DatePickerField: React.FC<DatePickerFieldProps> = ({
           error={!!error || hasError}
           placeholder="DD/MM/YYYY"
           right={
-            <TextInput.Icon
-              icon="close"
-              onPress={() => onChange && onChange(undefined)}
-            />
+            formattedValue && (
+              <TextInput.Icon
+                icon="close"
+                onPress={() => onChange && onChange(undefined)}
+              />
+            )
           }
           {...rest}
         />

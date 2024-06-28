@@ -2,6 +2,7 @@ import { TextInput } from 'react-native-paper';
 import { InputFieldProps } from './types';
 import { View } from 'react-native';
 import { ErrorText } from '../../outputs';
+import clsx from 'clsx';
 
 export const TextField: React.FC<InputFieldProps> = ({
   error,
@@ -13,11 +14,15 @@ export const TextField: React.FC<InputFieldProps> = ({
   value,
   showLength,
   unmountErrorWhenNoErrors,
+  multiline,
+  className,
   ...rest
 }) => {
   return (
     <View>
       <TextInput
+        className={clsx(multiline && 'min-h-32', className)}
+        multiline={multiline}
         value={value}
         disabled={disabled || loading}
         error={!!error}

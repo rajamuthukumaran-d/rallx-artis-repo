@@ -12,9 +12,11 @@ export const Checkbox: React.FC<CheckBoxProps> = ({
   color,
   error,
   onChange,
+  children,
   ...rest
 }) => {
   const { colorScheme } = useTheme();
+  const labelText = label || children;
 
   return (
     <View>
@@ -26,7 +28,7 @@ export const Checkbox: React.FC<CheckBoxProps> = ({
           onPress={() => onChange && onChange(!checked)}
           {...rest}
         />
-        {label && <Text>{label}</Text>}
+        {labelText && <Text>{labelText}</Text>}
       </View>
       <ErrorText error={error} />
     </View>
