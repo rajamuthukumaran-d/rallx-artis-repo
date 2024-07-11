@@ -1,8 +1,9 @@
 import { View } from 'react-native';
-import { Checkbox as RNCheckbox } from 'react-native-paper';
+import { Checkbox as RNCheckbox, TouchableRipple } from 'react-native-paper';
 import { CheckBoxProps } from './types';
 import { ErrorText, Text } from '../../outputs';
 import { useTheme } from '../../theme';
+import { useCallback } from 'react';
 
 export const Checkbox: React.FC<CheckBoxProps> = ({
   label,
@@ -18,6 +19,11 @@ export const Checkbox: React.FC<CheckBoxProps> = ({
   const { colorScheme } = useTheme();
   const labelText = label || children;
 
+  const handlePress = useCallback(() => {
+    onChange && onChange(!checked);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [checked]);
+
   return (
     <View>
       <View className="flex-row items-center">
@@ -25,10 +31,14 @@ export const Checkbox: React.FC<CheckBoxProps> = ({
           status={checked ? 'checked' : 'unchecked'}
           disabled={loading || disabled}
           color={error ? colorScheme.error : color}
-          onPress={() => onChange && onChange(!checked)}
+          onPress={handlePress}
           {...rest}
         />
-        {labelText && <Text>{labelText}</Text>}
+        {labelText && (
+          <TouchableRipple onPress={handlePress}>
+            <Text>{labelText}</Text>
+          </TouchableRipple>
+        )}
       </View>
       <ErrorText error={error} />
     </View>

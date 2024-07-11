@@ -51,7 +51,12 @@ const AddAccount: React.FC = () => {
     defaultValues: initData,
   });
 
-  const formProps = { control, errors, containerProps: { mb: 5 } };
+  const formProps = {
+    control,
+    errors,
+    containerProps: { mb: 5 },
+    loading: isLoading,
+  };
 
   // -------------------- Database ops -------------------------------------
 
@@ -109,7 +114,7 @@ const AddAccount: React.FC = () => {
       onSubmit={handleSubmit(onSubmit)}
     >
       <View className="gap-4">
-        <FormTextField name="name" label="Name" isRequired {...formProps} />
+        <FormTextField name="name" label="Name *" isRequired {...formProps} />
 
         <FormSelectField
           name="account_type"

@@ -54,7 +54,7 @@ export const ListContainer: React.FC<Props> = ({
               {data[fundTypeName].map((fund) => (
                 <TouchableRipple
                   key={fund.id}
-                  onPress={() => onCardPressed(fund)}
+                  onPress={() => onCardPressed(fund, isLoan)}
                 >
                   {renderData(fundTypeName, fund, isLoan)}
                 </TouchableRipple>

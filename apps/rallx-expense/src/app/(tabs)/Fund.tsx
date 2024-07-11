@@ -5,8 +5,18 @@ import { router } from 'expo-router';
 import { useMountEffect } from '@rallx-artis/react-native-hook';
 import { useCallback, useState } from 'react';
 import { useDatabase } from '../../data';
-import { Account, AccountTypes, Loan } from '@rallx-artis/rallx-expense-data';
-import { Bank, ListContainer, Wallet } from '../../components/Accounts';
+import {
+  Account,
+  AccountTypes,
+  Loan,
+  LoanTypes,
+} from '@rallx-artis/rallx-expense-data';
+import {
+  Bank,
+  CreditCard,
+  ListContainer,
+  LoanCard,
+} from '../../components/Fund';
 
 const Accounts: React.FC = () => {
   const database = useDatabase();
@@ -56,7 +66,7 @@ const Accounts: React.FC = () => {
 
   const openData = useCallback((data: Account | Loan, isLoan?: boolean) => {
     router.push({
-      pathname: 'AddAccount',
+      pathname: isLoan ? 'AddLoan' : 'AddAccount',
       params: { existingData: JSON.stringify(data) },
     });
   }, []);
@@ -65,17 +75,18 @@ const Accounts: React.FC = () => {
     (fundType: string, data: Account | Loan, isLoan?: boolean) => {
       if (isLoan) {
         switch (fundType) {
+          case LoanTypes.credit_card:
+            return <CreditCard data={data as Loan} />;
+          case LoanTypes.loan:
+            return <LoanCard data={data as Loan} />;
           default:
-            return <></>;
+            return <LoanCard data={data as Loan} />;
         }
       }
 
       switch (fundType) {
         case AccountTypes.bank:
           return <Bank data={data as Account} />;
-        case AccountTypes.wallet:
-        case AccountTypes.appCredit:
-          return <Wallet data={data as Account} />;
         default:
           return <Bank data={data as Account} />;
       }
@@ -103,9 +114,10 @@ const Accounts: React.FC = () => {
         <ListContainer
           data={loanList}
           title="Loans"
-          onAddPressed={() => router.push('AddAccount')}
+          onAddPressed={() => router.push('AddLoan')}
           onCardPressed={openData}
           renderData={renderData}
+          isLoan
         />
       </View>
     </PageContainer>

@@ -75,20 +75,20 @@ export const Select: React.FC<SelectProps> = ({
     [isMultiSelection, value]
   );
 
+  const isLoading = disabled || loading || !options?.length;
+
   return (
     <View>
-      <TouchableRipple
-        disabled={disabled || loading || !options?.length}
-        onPress={openPopup}
-        {...rest}
-      >
+      <TouchableRipple disabled={isLoading} onPress={openPopup} {...rest}>
         <TextInput
           onPress={Platform.OS === 'ios' ? openPopup : undefined}
           label={label}
           value={formattedValue}
           editable={false}
           error={!!error}
+          disabled={isLoading}
           right={
+            formattedValue &&
             hasClear && (
               <TextInput.Icon
                 icon="close"

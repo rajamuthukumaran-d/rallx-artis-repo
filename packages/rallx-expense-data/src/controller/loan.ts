@@ -95,7 +95,9 @@ export class LoanController {
         fees: convertToInt(data?.fees),
         payment: convertToInt(data?.payment),
         total_amount: convertToInt(data?.total_amount),
+        min_payment_percentage: convertToInt(data?.min_payment_percentage),
         interest: convertToInt(data?.interest),
+        duration: convertToInt(data?.duration),
         default_reward_point: convertToInt(data?.default_reward_point),
       });
       return this.repo.save(newLoan);
@@ -125,10 +127,12 @@ export class LoanController {
         is_reloadable: !!is_reloadable,
         is_autopay: !!is_autopay,
         balance: convertToInt(data?.balance),
+        min_payment_percentage: convertToInt(data?.min_payment_percentage),
         fees: convertToInt(data?.fees),
         payment: convertToInt(data?.payment),
         total_amount: convertToInt(data?.total_amount),
         interest: convertToInt(data?.interest),
+        duration: convertToInt(data?.duration),
         default_reward_point: convertToInt(data?.default_reward_point),
       };
 

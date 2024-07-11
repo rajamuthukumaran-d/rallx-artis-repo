@@ -47,7 +47,7 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
     >
       <ScrollView>{children}</ScrollView>
 
-      <View className="gap-4">
+      <View className="gap-4 mt-6">
         <Button loading={isLoading} onPress={onSubmit}>
           Save
         </Button>

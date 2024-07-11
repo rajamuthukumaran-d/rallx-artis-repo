@@ -1,36 +1,27 @@
 import { currency } from '@rallx-artis/common-functions';
 import { Account, accountType } from '@rallx-artis/rallx-expense-data';
-import { Text, useTheme } from '@rallx-artis/rallx-mobile-material-you';
+import { Text } from '@rallx-artis/rallx-mobile-material-you';
 import React from 'react';
 import { View } from 'react-native';
+import { Container } from '../Container';
+import { layouts } from '../../../mixins';
+import { TypeBadge } from '../TypeBadge';
 
 type Props = {
   data: Account;
 };
 
 export const Bank: React.FC<Props> = ({ data }) => {
-  const { colorScheme } = useTheme();
-
   return (
-    <View
-      className="flex-row justify-between items-center p-6 rounded-lg"
-      style={{
-        backgroundColor: colorScheme.primaryContainer,
-      }}
-    >
+    <Container className={layouts.lrPartition}>
       <View>
         <Text>{data?.name}</Text>
-        <Text
-          className="text-xs"
-          style={{
-            color: colorScheme.primary,
-          }}
-        >
+        <TypeBadge>
           {accountType.find((f) => f.id === data.account_type)?.name}
-        </Text>
+        </TypeBadge>
       </View>
       <Text>{currency(data?.balance)}</Text>
-    </View>
+    </Container>
   );
 };
 

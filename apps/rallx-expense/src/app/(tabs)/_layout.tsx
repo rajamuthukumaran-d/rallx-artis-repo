@@ -30,7 +30,7 @@ const Layout: React.FC = () => {
           }}
         />
         <Tabs.Screen
-          name="Money"
+          name="Fund"
           options={{
             title: 'Funds',
             tabBarIcon: ({ color }: never) => (
