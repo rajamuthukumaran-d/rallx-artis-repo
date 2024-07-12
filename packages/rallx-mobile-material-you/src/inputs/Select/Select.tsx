@@ -59,7 +59,8 @@ export const Select: React.FC<SelectProps> = ({
     !isMultiSelection && bottomSheetRef.current?.close();
   };
 
-  const openPopup = () => bottomSheetRef.current?.snapToPosition('50%');
+  const openPopup = () =>
+    !isLoading && bottomSheetRef.current?.snapToPosition('50%');
 
   const renderItem: ListRenderItem<SelectOption> = useCallback(
     ({ item }) => (

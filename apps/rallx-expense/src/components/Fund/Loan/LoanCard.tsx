@@ -22,6 +22,11 @@ export const LoanCard: React.FC<Props> = ({ data }) => {
 
     if (data?.payment) {
       payment = data?.payment;
+
+      if (data?.duration) {
+        interest = payment * data?.duration - data?.total_amount;
+        totalAmount = data?.total_amount + interest;
+      }
     } else if (data?.interest && data?.duration) {
       interest = (data?.total_amount * data?.interest * data?.duration) / 100;
       totalAmount = data?.total_amount + interest;
