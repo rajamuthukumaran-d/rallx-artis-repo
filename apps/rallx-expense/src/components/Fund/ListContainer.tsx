@@ -9,6 +9,7 @@ import { OnPressCallback } from '@rallx-artis/react-native-common-types';
 import { View } from 'react-native';
 import PageTitle from '../PageTitle';
 import { TouchableRipple } from 'react-native-paper';
+import { fontPrimary } from '../../config';
 
 type Props = {
   title: string;
@@ -39,7 +40,7 @@ export const ListContainer: React.FC<Props> = ({
             <Text
               className="mb-4"
               style={{
-                fontFamily: 'Montserrat_bold',
+                fontFamily: fontPrimary.bold,
                 color: colorScheme.primary,
               }}
             >

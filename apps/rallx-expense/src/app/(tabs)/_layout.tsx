@@ -1,4 +1,3 @@
-// import { Tabs } from 'expo-router';
 import {
   Entypo,
   FontAwesome5,
@@ -26,6 +25,16 @@ const Layout: React.FC = () => {
             headerShown: false,
             tabBarIcon: ({ color }: never) => (
               <Entypo name="wallet" size={24} color={color} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="Stats"
+          options={{
+            title: 'Statistics',
+            headerShown: false,
+            tabBarIcon: ({ color }: never) => (
+              <Entypo name="area-graph" size={24} color={color} />
             ),
           }}
         />

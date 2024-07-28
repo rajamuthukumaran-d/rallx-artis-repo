@@ -2,30 +2,42 @@ import React from 'react';
 import { ReactChild } from '@rallx-artis/react-common-types';
 import { ScrollView, StyleProp, View } from 'react-native';
 import clsx from 'clsx';
-import { Button, useTheme } from '@rallx-artis/rallx-mobile-material-you';
+import {
+  Button,
+  PopoverConfirmation,
+  useTheme,
+} from '@rallx-artis/rallx-mobile-material-you';
 import { OnPressCallback } from '@rallx-artis/react-native-common-types';
 
 type Props = ReactChild & {
   style?: StyleProp<never>;
   className?: string;
+  fab?: any;
 };
 
 type ModalContainerProps = Props & {
   onSubmit?: OnPressCallback;
-  onDelete?: OnPressCallback;
+  onDelete?: () => void;
   isLoading?: boolean;
   isEdit?: boolean;
 };
 
+export const PAGE_CONTAINER_PX = 'px-4';
+export const PAGE_CONTAINER_MX = 'mx-4';
+
 export const PageContainer: React.FC<Props> = ({
   children,
   className,
+  fab,
   ...rest
 }) => {
   return (
-    <ScrollView className={clsx('px-4', className)} {...rest}>
-      {children}
-    </ScrollView>
+    <View className="flex-1">
+      <ScrollView className={clsx(PAGE_CONTAINER_PX, className)} {...rest}>
+        {children}
+      </ScrollView>
+      {fab}
+    </View>
   );
 };
 
@@ -52,18 +64,19 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
           Save
         </Button>
 
-        {!!isEdit && (
-          <Button
-            variant="solid"
-            style={{
-              backgroundColor: colorScheme.errorContainer,
-              color: colorScheme.error,
-            }}
-            loading={isLoading}
-            onPress={onDelete}
-          >
-            Delete
-          </Button>
+        {!!isEdit && onDelete && (
+          <PopoverConfirmation onConfirm={onDelete}>
+            <Button
+              variant="solid"
+              style={{
+                backgroundColor: colorScheme.errorContainer,
+                color: colorScheme.error,
+              }}
+              loading={isLoading}
+            >
+              Delete
+            </Button>
+          </PopoverConfirmation>
         )}
       </View>
     </View>

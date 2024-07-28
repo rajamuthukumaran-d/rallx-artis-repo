@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import useBalanceAction from '../GlobalValue/Actions/useBalanceAction';
 import { useEffect } from 'react';
 import { currency } from '@rallx-artis/common-functions';
+import { fontPrimary } from '../config';
 
 const Header: React.FC = () => {
   const { balance, reload } = useBalanceAction();
@@ -31,7 +32,7 @@ const Header: React.FC = () => {
         <Text
           style={{
             color: colorScheme.secondary,
-            fontFamily: 'Montserrat_medium',
+            fontFamily: fontPrimary.medium,
           }}
           className="text-4xl"
         >

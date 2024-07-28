@@ -7,8 +7,8 @@ import {
   LightTheme,
   reactNativePaperDark,
   reactNativePaperLight,
-} from '@rallx-artis/rallx-purple-theme';
-import { useMontserrat } from '@rallx-artis/react-native-hook';
+  usePrimaryFont,
+} from '../config';
 import { useColorScheme, View } from 'react-native';
 import { ThemeProvider as NavigationThemeProvider } from '@react-navigation/native';
 import DataProvider from '../data';
@@ -19,10 +19,10 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 registerTranslation('en-GB', enGB);
 
 const Layout: React.FC = () => {
-  const [isMontserratFontLoaded] = useMontserrat();
+  const [isPrimaryFontLoaded] = usePrimaryFont();
   const colorScheme = useColorScheme();
 
-  if (!isMontserratFontLoaded) {
+  if (!isPrimaryFontLoaded) {
     return (
       <View>
         <Text>Loading...</Text>

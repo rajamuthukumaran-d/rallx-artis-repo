@@ -177,7 +177,7 @@ export const AddLoan: React.FC = () => {
       onDelete={deleteAccount}
       onSubmit={handleSubmit(onSubmit)}
     >
-      <View className="gap-4">
+      <View className="gap-6">
         <FormTextField name="name" label="Name *" isRequired {...formProps} />
 
         <FormSelectField

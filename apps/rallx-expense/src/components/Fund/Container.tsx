@@ -11,7 +11,7 @@ export const Container: React.FC<{ className?: string } & ReactChild> = ({
 
   return (
     <View
-      className={clsx('p-6 rounded-lg', className)}
+      className={clsx('p-6 rounded-lg shadow-md', className)}
       style={{
         backgroundColor: colorScheme.primaryContainer,
       }}

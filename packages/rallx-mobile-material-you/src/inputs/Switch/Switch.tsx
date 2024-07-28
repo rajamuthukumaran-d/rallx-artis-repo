@@ -1,8 +1,9 @@
 import { CommonInputComponentBase } from '@rallx-artis/react-common-types';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { ReactNativeComponentBase } from '@rallx-artis/react-native-common-types';
 import { Switch as RNSwitch } from 'react-native-paper';
 import { Text } from '../../outputs';
+import clsx from 'clsx';
 
 export type SwitchProps = ReactNativeComponentBase<{
   checked?: boolean;
@@ -25,7 +26,9 @@ export const Switch: React.FC<SwitchProps> = ({
           onValueChange={() => onChange && onChange(!checked)}
           {...rest}
         />
-        {label && <Text>{label}</Text>}
+        {label && (
+          <Text className={clsx(Platform.OS === 'ios' && 'ml-2')}>{label}</Text>
+        )}
       </View>
     </View>
   );

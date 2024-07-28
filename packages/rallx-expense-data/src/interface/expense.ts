@@ -48,7 +48,6 @@ export type BalancePeriod = {
 export type TransactionBalance = {
   income: number;
   expense: number;
-  transfer: number;
 };
 
 export type ExpenseFilter = {

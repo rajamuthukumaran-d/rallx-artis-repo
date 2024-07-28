@@ -2,8 +2,7 @@ import { View } from 'react-native';
 import { Container } from '../Container';
 import { Text, useTheme } from '@rallx-artis/rallx-mobile-material-you';
 import { Loan, loanType } from '@rallx-artis/rallx-expense-data';
-import { layouts } from '../../../mixins';
-import { currency } from '@rallx-artis/common-functions';
+import { currency, layouts } from '@rallx-artis/common-functions';
 import { TypeBadge } from '../TypeBadge';
 import { useMemo } from 'react';
 

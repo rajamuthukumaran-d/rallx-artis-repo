@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { isEmpty, omit, update } from 'lodash';
-import * as dayjs from 'dayjs';
+import dayjs from 'dayjs';
 import { Repository, Between, DataSource } from 'typeorm';
 import { convertToInt, genUUID, logError } from '@rallx-artis/common-functions';
 import { ExpenseType } from '../constants/expense';
@@ -168,7 +168,6 @@ export class ExpenseController {
       return {
         income: 0,
         expense: 0,
-        transfer: 0,
       };
     }
   };

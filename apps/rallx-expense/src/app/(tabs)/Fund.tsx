@@ -42,7 +42,6 @@ const Accounts: React.FC = () => {
             [accType]: [...(a?.[accType] || []), acc],
           };
         }, {});
-        console.log(res);
         setAccountList(formattedRes);
       });
   };
@@ -106,14 +105,14 @@ const Accounts: React.FC = () => {
       <View className="gap-8 mb-8">
         <ListContainer
           data={accountList}
-          title="Accounts"
+          title="Assets"
           onAddPressed={() => router.push('AddAccount')}
           onCardPressed={openData}
           renderData={renderData}
         />
         <ListContainer
           data={loanList}
-          title="Loans"
+          title="Owes"
           onAddPressed={() => router.push('AddLoan')}
           onCardPressed={openData}
           renderData={renderData}

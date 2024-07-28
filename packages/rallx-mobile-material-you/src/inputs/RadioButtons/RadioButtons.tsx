@@ -36,10 +36,14 @@ export const RadioButtons: React.FC<RadioButtonsProps> = ({
   );
 };
 
-export const RadioButton: React.FC<RadioButtonProps> = ({ name, ...rest }) => {
+export const RadioButton: React.FC<RadioButtonProps> = ({
+  name,
+  id,
+  ...rest
+}) => {
   return (
     <View className={'flex-row items-center'}>
-      <RNRadioButton {...rest} />
+      <RNRadioButton value={id} {...rest} />
       <Text className="mt-1">{name}</Text>
     </View>
   );

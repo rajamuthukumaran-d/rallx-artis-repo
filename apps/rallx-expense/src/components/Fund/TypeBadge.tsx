@@ -1,5 +1,6 @@
 import { Text, useTheme } from '@rallx-artis/rallx-mobile-material-you';
 import clsx from 'clsx';
+import { fontPrimary } from '../../config';
 
 type Props = {
   text?: string;
@@ -21,7 +22,7 @@ export const TypeBadge: React.FC<Props> = ({
       className={clsx('text-xs', className)}
       style={{
         color: color || colorScheme.primary,
-        fontFamily: 'Montserrat_bold',
+        fontFamily: fontPrimary.bold,
       }}
     >
       {text ?? children}
