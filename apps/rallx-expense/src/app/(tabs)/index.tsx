@@ -1,5 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { PAGE_CONTAINER_PX } from '../../components/ScreenLayouts';
+import {
+  PAGE_CONTAINER_PX,
+  useThemeBackground,
+} from '../../components/ScreenLayouts';
 import {
   Dimensions,
   ListRenderItemInfo,
@@ -27,6 +30,7 @@ type TransactionObj = {
 
 export const Expense: React.FC = () => {
   const database = useDatabase();
+  const background = useThemeBackground();
 
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const [currentDate, setCurrentDate] = useState<Date>(new Date());
@@ -96,7 +100,7 @@ export const Expense: React.FC = () => {
   }, [currentDate]);
 
   return (
-    <View className={clsx('flex-1')}>
+    <View style={{ backgroundColor: background }} className={clsx('flex-1')}>
       <View>
         <View className={clsx(layouts.lrPartition, PAGE_CONTAINER_PX)}>
           <MonthPicker />

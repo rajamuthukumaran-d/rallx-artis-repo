@@ -16,10 +16,7 @@ import { useMountEffect } from '@rallx-artis/react-native-hook';
 import CategoryEntry from '../../components/Category/CategoryEntry';
 
 const AddExpense: React.FC = () => {
-  const {
-    colorScheme,
-    themeConfig: { themeMode },
-  } = useTheme();
+  const { colorScheme, isDark } = useTheme();
   const database = useDatabase();
   const { toasterConfig, setToaster } = useToaster();
 
@@ -90,10 +87,7 @@ const AddExpense: React.FC = () => {
   // -----------------------------------------------------------------------
 
   return (
-    <View
-      className="flex-col justify-between h-full pt-3"
-      style={{ backgroundColor: colorScheme.background }}
-    >
+    <View className="flex-col justify-between h-full pt-3">
       <ScrollView>
         {categories.map((category) => (
           <CategoryEntry
@@ -108,8 +102,7 @@ const AddExpense: React.FC = () => {
       <View
         className="p-6 rounded-t-xl flex-row gap-6 items-center justify-between"
         style={{
-          backgroundColor:
-            themeMode === 'dark' ? colorScheme.backdrop : colorScheme.primary,
+          backgroundColor: isDark ? colorScheme.backdrop : colorScheme.primary,
         }}
       >
         <View className="flex-1">
@@ -118,9 +111,6 @@ const AddExpense: React.FC = () => {
             onChangeText={(text) => setNewCategory(text)}
             loading={isLoading}
             placeholder="Enter new Category"
-            style={{
-              backgroundColor: colorScheme.background,
-            }}
           />
         </View>
         <FAB

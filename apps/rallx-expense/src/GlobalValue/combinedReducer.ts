@@ -1,4 +1,4 @@
-import { initState } from '.';
+import { actions, initState } from '.';
 import { reducers } from './Reducers';
 
 export type Action = {
@@ -8,14 +8,20 @@ export type Action = {
 
 export const combineReducers =
   (reducer: { [x: string]: (arg0: any, arg1: any) => any }) =>
-  (state: typeof initState, action: Action) =>
-    Object.keys(reducer).reduce(
-      (acc: any, prop) => ({
+  (state: typeof initState, action: Action) => {
+    // Restore GlobalValues from persistant storage
+    if (action.type === actions.RESTORE_GLOBAL_STORE) {
+      return action.payload;
+    }
+
+    return Object.keys(reducer).reduce(
+      (acc: any, reducerKey) => ({
         ...acc,
-        [prop]: reducer[prop](acc[prop], action),
+        [reducerKey]: reducer[reducerKey](acc[reducerKey], action),
       }),
       state
     );
+  };
 
 export const rootReducer = combineReducers(
   Object.keys(reducers).reduce(

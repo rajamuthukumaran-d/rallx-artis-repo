@@ -13,4 +13,6 @@ export {
 export const colors = {
   green: '#50C878',
   red: '#D22B2B',
+  black: '#000',
+  white: '#fff',
 };

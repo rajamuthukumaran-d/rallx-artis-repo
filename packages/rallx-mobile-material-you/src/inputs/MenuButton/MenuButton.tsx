@@ -5,10 +5,7 @@ import {
   OnPressCallback,
   ReactNativeComponentBase,
 } from '@rallx-artis/react-native-common-types';
-import {
-  CommonInputComponentBase,
-  ReactChild,
-} from '@rallx-artis/react-common-types';
+import { CommonInputComponentBase } from '@rallx-artis/react-common-types';
 import { useTheme } from '../../theme';
 import { MaterialIcons } from '@expo/vector-icons';
 
@@ -45,7 +42,7 @@ export const MenuButton: React.FC<MenuButtonProps> = ({
         {!!icon && (
           <IconComponent
             name={icon}
-            color={color || colorScheme.secondary}
+            color={color || colorScheme.primary}
             size={32}
           />
         )}

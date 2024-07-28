@@ -1,10 +1,11 @@
 import { View } from 'react-native';
-import { Container } from '../Container';
 import { Text, useTheme } from '@rallx-artis/rallx-mobile-material-you';
 import { Loan, loanType } from '@rallx-artis/rallx-expense-data';
 import { currency, layouts } from '@rallx-artis/common-functions';
 import { TypeBadge } from '../TypeBadge';
 import { useMemo } from 'react';
+import { Card } from '../../Card';
+import { colors } from '../../../config';
 
 type Props = {
   data: Loan;
@@ -34,7 +35,7 @@ export const CreditCard: React.FC<Props> = ({ data }) => {
   }, [data?.balance, data?.interest, data?.min_payment_percentage]);
 
   return (
-    <Container>
+    <Card>
       <View className={layouts.lrPartition}>
         <View>
           <Text className="text-xl">{data.name}</Text>
@@ -50,7 +51,9 @@ export const CreditCard: React.FC<Props> = ({ data }) => {
         <View className={layouts.lrPartition}>
           <Text>Spent:</Text>
           <View className={layouts.alignRow}>
-            <Text style={{ color: '#50C878' }}>{currency(data?.balance)}</Text>
+            <Text style={{ color: colors.green }}>
+              {currency(data?.balance)}
+            </Text>
             <Text
               style={{
                 color: colorScheme.primary,
@@ -62,11 +65,11 @@ export const CreditCard: React.FC<Props> = ({ data }) => {
           <View className={layouts.lrPartition}>
             <Text>Payment:</Text>
             <View className={layouts.lrPartition}>
-              <Text style={{ color: colorScheme.error }}>
+              <Text style={{ color: colors.red }}>
                 {`~ ${currency(payment)}`}
               </Text>
               {showInterest && (
-                <Text style={{ color: '#50C878' }}>{` (+ ${currency(
+                <Text style={{ color: colors.green }}>{` (+ ${currency(
                   interest
                 )})`}</Text>
               )}
@@ -86,7 +89,7 @@ export const CreditCard: React.FC<Props> = ({ data }) => {
           >{`Due on ${data?.due_date} of every months`}</Text>
         </View>
       )}
-    </Container>
+    </Card>
   );
 };
 

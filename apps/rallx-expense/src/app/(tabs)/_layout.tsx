@@ -8,16 +8,19 @@ import { withLayoutContext } from 'expo-router';
 
 import { createMaterialBottomTabNavigator } from 'react-native-paper/react-navigation';
 import Header from '../../components/Header';
+import { useTheme } from '@rallx-artis/rallx-mobile-material-you';
 
 const { Navigator } = createMaterialBottomTabNavigator();
 
 const Tabs = withLayoutContext(Navigator);
 
 const Layout: React.FC = () => {
+  const { colorScheme } = useTheme();
+
   return (
     <>
       <Header />
-      <Tabs>
+      <Tabs activeColor={colorScheme.primary}>
         <Tabs.Screen
           name="index"
           options={{

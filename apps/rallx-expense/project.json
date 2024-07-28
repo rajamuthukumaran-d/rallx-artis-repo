@@ -11,6 +11,10 @@
       "options": {
         "clear": true
       }
+    },
+    "prebuild": {
+      "executor": "@nx/expo:prebuild",
+      "options": {}
     }
   }
 }

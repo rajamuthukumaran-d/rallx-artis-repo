@@ -128,7 +128,7 @@ const TransactionEntry: React.FC<TransactionFieldProps> = React.memo(
     removeAccountField,
     hasMultipleTransactions,
   }) => {
-    const { colorScheme, themeConfig } = useTheme();
+    const { colorScheme, isDark } = useTheme();
 
     const { setValue } = expenseForm;
     const path = `accounts.[${index}]`;
@@ -157,10 +157,9 @@ const TransactionEntry: React.FC<TransactionFieldProps> = React.memo(
       <View
         className="rounded-3xl shadow-md"
         style={{
-          backgroundColor:
-            themeConfig.themeMode === 'dark'
-              ? colorScheme.backdrop
-              : colorScheme.primaryContainer,
+          backgroundColor: isDark
+            ? colorScheme.backdrop
+            : colorScheme.primaryContainer,
         }}
       >
         <View

@@ -1,11 +1,12 @@
 import { View } from 'react-native';
-import { Container } from '../Container';
 import { Text, useTheme } from '@rallx-artis/rallx-mobile-material-you';
 import { Loan, loanType } from '@rallx-artis/rallx-expense-data';
 import { currency, layouts } from '@rallx-artis/common-functions';
 import { TypeBadge } from '../TypeBadge';
 import { useMemo } from 'react';
 import clsx from 'clsx';
+import { Card } from '../../Card';
+import { colors } from '../../../config';
 
 type Props = {
   data: Loan;
@@ -36,7 +37,7 @@ export const LoanCard: React.FC<Props> = ({ data }) => {
   }, [data?.duration, data?.interest, data?.payment, data?.total_amount]);
 
   return (
-    <Container>
+    <Card>
       <View className={layouts.lrPartition}>
         <View>
           <Text className="text-xl">{data.name}</Text>
@@ -45,7 +46,7 @@ export const LoanCard: React.FC<Props> = ({ data }) => {
           </TypeBadge>
         </View>
 
-        <Text style={{ color: colorScheme.error }}>
+        <Text style={{ color: colors.red }}>
           {`- ${currency(totalAmount - data?.balance)}`}
         </Text>
       </View>
@@ -54,7 +55,9 @@ export const LoanCard: React.FC<Props> = ({ data }) => {
         <View className={layouts.lrPartition}>
           <Text>Payed:</Text>
           <View className={layouts.alignRow}>
-            <Text style={{ color: '#50C878' }}>{currency(data?.balance)}</Text>
+            <Text style={{ color: colors.green }}>
+              {currency(data?.balance)}
+            </Text>
             <Text
               style={{
                 color: colorScheme.primary,
@@ -91,7 +94,7 @@ export const LoanCard: React.FC<Props> = ({ data }) => {
           <View className={clsx(layouts.lrPartition, 'mt-2')}>
             <Text>Payment:</Text>
             <View className={layouts.lrPartition}>
-              <Text style={{ color: colorScheme.error }}>
+              <Text style={{ color: colors.red }}>
                 {`${data?.payment ? '' : '~ '}${currency(payment)}`}
               </Text>
             </View>
@@ -110,7 +113,7 @@ export const LoanCard: React.FC<Props> = ({ data }) => {
           >{`Due on ${data?.due_date} of every months`}</Text>
         </View>
       )}
-    </Container>
+    </Card>
   );
 };
 

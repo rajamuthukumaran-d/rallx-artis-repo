@@ -7,7 +7,7 @@ import {
 } from '@rallx-artis/rallx-mobile-material-you';
 import { Expense, ExpenseProcess } from '@rallx-artis/rallx-expense-data';
 import { useCallback, useMemo } from 'react';
-import { currency, layouts, textEllipsis } from '@rallx-artis/common-functions';
+import { currency, layouts } from '@rallx-artis/common-functions';
 import clsx from 'clsx';
 import { get, groupBy } from 'lodash';
 import { TouchableRipple } from 'react-native-paper';
@@ -30,10 +30,8 @@ type TransactionObj = {
 };
 
 export const ExpenseCard: React.FC<Props> = ({ data, date }) => {
-  const { colorScheme, themeConfig } = useTheme();
+  const { colorScheme, isDark } = useTheme();
   const router = useRouter();
-
-  const isLightTheme = themeConfig.themeMode === 'light';
 
   const contribution = useMemo(() => {
     const { income, expense } = data.reduce(
@@ -99,9 +97,7 @@ export const ExpenseCard: React.FC<Props> = ({ data, date }) => {
   return (
     <Card
       backgroundColor={
-        themeConfig.themeMode === 'light'
-          ? colorScheme.secondaryContainer
-          : colorScheme.backdrop
+        isDark ? colorScheme.background : colorScheme.secondaryContainer
       }
       className={clsx('mb-4', PAGE_CONTAINER_MX)}
     >
@@ -112,10 +108,14 @@ export const ExpenseCard: React.FC<Props> = ({ data, date }) => {
             icon="plus"
             variant="solid"
             size={16}
-            color={isLightTheme ? colorScheme.primaryContainer : undefined}
-            style={{
-              backgroundColor: isLightTheme ? colorScheme.primary : undefined,
-            }}
+            color={!isDark ? colorScheme.primaryContainer : undefined}
+            style={
+              !isDark
+                ? {
+                    backgroundColor: colorScheme.primary,
+                  }
+                : undefined
+            }
             onPress={() => openExpense()}
           />
         </View>
@@ -180,9 +180,7 @@ const ExpenseEntry: React.FC<ExpenseEntryProps> = ({ data }) => {
       <TouchableRipple className="mb-2">
         <View>
           <View className={layouts.lrPartition}>
-            <Text numberOfLines={1} w={190} ellipsizeMode="tail">
-              {textEllipsis(expenseDetails.name, 36)}
-            </Text>
+            <Text maxLength={36}>{expenseDetails.name}</Text>
             <Text
               style={{
                 color: contribution >= 0 ? colors.green : colors.red,
@@ -194,10 +192,10 @@ const ExpenseEntry: React.FC<ExpenseEntryProps> = ({ data }) => {
 
           <View className={clsx('gap-1')}>
             {data?.map((exp) => (
-              <View className={clsx(layouts.lrPartition)}>
+              <View key={exp.id} className={clsx(layouts.lrPartition)}>
                 <Text
                   className="text-xs"
-                  style={{ color: colorScheme.secondary }}
+                  style={{ color: colorScheme.primary }}
                 >
                   {exp?.account?.name || exp?.loan?.name}
                 </Text>

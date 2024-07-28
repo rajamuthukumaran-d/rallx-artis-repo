@@ -5,10 +5,12 @@ import useBalanceAction from '../GlobalValue/Actions/useBalanceAction';
 import { useEffect } from 'react';
 import { currency } from '@rallx-artis/common-functions';
 import { fontPrimary } from '../config';
+import { useThemeBackground } from './ScreenLayouts';
 
 const Header: React.FC = () => {
   const { balance, reload } = useBalanceAction();
   const { colorScheme } = useTheme();
+  const background = useThemeBackground();
   const { top } = useSafeAreaInsets();
 
   useEffect(() => {
@@ -20,18 +22,13 @@ const Header: React.FC = () => {
     <View
       style={{
         paddingTop: top,
-        backgroundColor: colorScheme.background,
+        backgroundColor: background,
       }}
     >
-      <View
-        className="p-4 flex-row justify-between items-center"
-        style={{
-          backgroundColor: colorScheme.background,
-        }}
-      >
+      <View className="p-4 flex-row justify-between items-center">
         <Text
           style={{
-            color: colorScheme.secondary,
+            color: colorScheme.primary,
             fontFamily: fontPrimary.medium,
           }}
           className="text-4xl"

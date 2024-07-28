@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { ReactChild } from '@rallx-artis/react-common-types';
 import { ScrollView, StyleProp, View } from 'react-native';
 import clsx from 'clsx';
@@ -8,6 +8,7 @@ import {
   useTheme,
 } from '@rallx-artis/rallx-mobile-material-you';
 import { OnPressCallback } from '@rallx-artis/react-native-common-types';
+import { colors } from '../config';
 
 type Props = ReactChild & {
   style?: StyleProp<never>;
@@ -25,14 +26,24 @@ type ModalContainerProps = Props & {
 export const PAGE_CONTAINER_PX = 'px-4';
 export const PAGE_CONTAINER_MX = 'mx-4';
 
+export const useThemeBackground = () => {
+  const { isDark } = useTheme();
+
+  return useMemo(() => {
+    return isDark ? colors.black : colors.white;
+  }, [isDark]);
+};
+
 export const PageContainer: React.FC<Props> = ({
   children,
   className,
   fab,
   ...rest
 }) => {
+  const background = useThemeBackground();
+
   return (
-    <View className="flex-1">
+    <View style={{ backgroundColor: background }} className="flex-1">
       <ScrollView className={clsx(PAGE_CONTAINER_PX, className)} {...rest}>
         {children}
       </ScrollView>
@@ -51,11 +62,12 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
   style,
 }) => {
   const { colorScheme } = useTheme();
+  const background = useThemeBackground();
 
   return (
     <View
       className={clsx('p-6 justify-between h-full', className)}
-      style={[{ backgroundColor: colorScheme.background }, style]}
+      style={[{ backgroundColor: background }, style]}
     >
       <ScrollView>{children}</ScrollView>
 

@@ -11,7 +11,7 @@ export const AddExpenseButton: React.FC = () => {
       }}
     >
       <Link href="AddExpense">
-        <FAB variant="secondary" icon="plus" />
+        <FAB variant="primary" icon="plus" />
       </Link>
     </View>
   );

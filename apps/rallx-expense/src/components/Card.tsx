@@ -10,13 +10,17 @@ export const Card: React.FC<Props> = ({
   backgroundColor,
   children,
 }) => {
-  const { colorScheme } = useTheme();
+  const { colorScheme, isDark } = useTheme();
 
   return (
     <View
       className={clsx('p-6 rounded-lg shadow-md', className)}
       style={{
-        backgroundColor: backgroundColor || colorScheme.primaryContainer,
+        backgroundColor: backgroundColor
+          ? backgroundColor
+          : isDark
+          ? colorScheme.primaryContainer
+          : colorScheme.secondaryContainer,
       }}
     >
       {children}
