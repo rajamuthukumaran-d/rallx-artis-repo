@@ -19,6 +19,11 @@ const Settings: React.FC = () => {
           onPress={() => router.push('AddCategory')}
         />
         <MenuButton
+          title="Theme"
+          icon="format-paint"
+          onPress={() => router.push('Theme')}
+        />
+        <MenuButton
           title="Data"
           iconComponent={Entypo}
           icon="database"

@@ -16,7 +16,7 @@ import { isEmpty, omit } from 'lodash';
 import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { View } from 'react-native';
-import useBalanceAction from '../../GlobalValue/Actions/useBalanceAction';
+import { useBalanceAction } from '../../GlobalValue/Actions/useBalanceAction';
 import { useDatabase } from '../../data';
 import { useLocalSearchParams, useNavigation } from 'expo-router';
 import { ModalContainer } from '../../components/ScreenLayouts';

@@ -17,7 +17,7 @@ import { nullify } from '@rallx-artis/common-functions';
 import { router, useLocalSearchParams, useNavigation } from 'expo-router';
 import { useMountEffect } from '@rallx-artis/react-native-hook';
 import { ModalContainer } from '../../components/ScreenLayouts';
-import useBalanceAction from '../../GlobalValue/Actions/useBalanceAction';
+import { useBalanceAction } from '../../GlobalValue/Actions/useBalanceAction';
 
 const AddAccount: React.FC = () => {
   const paramsData = useLocalSearchParams();

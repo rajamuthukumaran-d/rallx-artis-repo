@@ -14,13 +14,12 @@ export const combineReducers =
       return action.payload;
     }
 
-    return Object.keys(reducer).reduce(
-      (acc: any, reducerKey) => ({
+    return Object.keys(reducer).reduce((acc: any, reducerKey) => {
+      return {
         ...acc,
         [reducerKey]: reducer[reducerKey](acc[reducerKey], action),
-      }),
-      state
-    );
+      };
+    }, state);
   };
 
 export const rootReducer = combineReducers(

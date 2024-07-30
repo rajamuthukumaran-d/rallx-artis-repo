@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
 import { ModalContainer } from '../../components/ScreenLayouts';
 import { useDatabase } from '../../data';
-import useBalanceAction from '../../GlobalValue/Actions/useBalanceAction';
+import { useBalanceAction } from '../../GlobalValue/Actions/useBalanceAction';
 import { LoanData, loanType, LoanTypes } from '@rallx-artis/rallx-expense-data';
 import { useForm } from 'react-hook-form';
 import { nullify } from '@rallx-artis/common-functions';

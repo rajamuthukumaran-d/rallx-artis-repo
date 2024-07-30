@@ -37,6 +37,9 @@
       ],
       "@rallx-artis/react-native-hook": [
         "packages/react-native-hook/src/index.ts"
+      ],
+      "@rallx-artis/use-async-storage": [
+        "packages/use-async-storage/src/index.ts"
       ]
     }
   },

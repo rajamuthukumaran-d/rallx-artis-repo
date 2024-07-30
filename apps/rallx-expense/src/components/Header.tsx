@@ -1,7 +1,7 @@
 import { Text, useTheme } from '@rallx-artis/rallx-mobile-material-you';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import useBalanceAction from '../GlobalValue/Actions/useBalanceAction';
+import { useBalanceAction } from '../GlobalValue/Actions/useBalanceAction';
 import { useEffect } from 'react';
 import { currency } from '@rallx-artis/common-functions';
 import { fontPrimary } from '../config';

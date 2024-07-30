@@ -4,8 +4,10 @@ import { ReactNativeComponentBase } from '@rallx-artis/react-native-common-types
 
 type ListDirection = 'horizontal' | 'vertical';
 
+export type RadioButtonsOption = optionProps & { icon?: any };
+
 export type RadioButtonsProps = ReactNativeComponentBase<{
-  options: optionProps[];
+  options: RadioButtonsOption[];
   value?: any;
   onChange: (value: any) => void;
   listDirection?: ListDirection;
@@ -13,5 +15,5 @@ export type RadioButtonsProps = ReactNativeComponentBase<{
   CommonInputComponentBase;
 
 export type RadioButtonProps = ReactNativeComponentBase<
-  optionProps & { disabled?: boolean }
+  RadioButtonsOption & { disabled?: boolean }
 >;

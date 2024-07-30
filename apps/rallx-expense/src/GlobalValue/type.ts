@@ -1,5 +1,8 @@
 export type GlobalValueProps = {
   balance: {
-    total: number
-  }
-}
+    total: number;
+  };
+  theme: {
+    accent: string;
+  };
+};

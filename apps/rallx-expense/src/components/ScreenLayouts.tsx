@@ -20,6 +20,7 @@ type ModalContainerProps = Props & {
   onSubmit?: OnPressCallback;
   onDelete?: () => void;
   isLoading?: boolean;
+  disabled?: boolean;
   isEdit?: boolean;
 };
 
@@ -56,6 +57,7 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
   children,
   className,
   isLoading,
+  disabled,
   isEdit,
   onDelete,
   onSubmit,
@@ -71,26 +73,31 @@ export const ModalContainer: React.FC<ModalContainerProps> = ({
     >
       <ScrollView>{children}</ScrollView>
 
-      <View className="gap-4 mt-6">
-        <Button loading={isLoading} onPress={onSubmit}>
-          Save
-        </Button>
-
-        {!!isEdit && onDelete && (
-          <PopoverConfirmation onConfirm={onDelete}>
-            <Button
-              variant="solid"
-              style={{
-                backgroundColor: colorScheme.errorContainer,
-                color: colorScheme.error,
-              }}
-              loading={isLoading}
-            >
-              Delete
+      {(!!onSubmit || !!onDelete) && (
+        <View className="gap-4 mt-6">
+          {!!onSubmit && (
+            <Button loading={isLoading} disabled={disabled} onPress={onSubmit}>
+              Save
             </Button>
-          </PopoverConfirmation>
-        )}
-      </View>
+          )}
+
+          {!!isEdit && onDelete && (
+            <PopoverConfirmation onConfirm={onDelete}>
+              <Button
+                variant="solid"
+                style={{
+                  backgroundColor: colorScheme.errorContainer,
+                  color: colorScheme.error,
+                }}
+                loading={isLoading}
+                disabled={disabled}
+              >
+                Delete
+              </Button>
+            </PopoverConfirmation>
+          )}
+        </View>
+      )}
     </View>
   );
 };

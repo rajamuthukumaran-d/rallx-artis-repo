@@ -2,7 +2,7 @@ import { useDatabase } from '../../data';
 import { actions } from '../action';
 import { useGlobalValue } from '../store';
 
-const useBalanceAction = () => {
+export const useBalanceAction = () => {
   const { state, dispatch } = useGlobalValue();
   const database = useDatabase();
 
@@ -17,10 +17,8 @@ const useBalanceAction = () => {
   };
 
   return {
-    balance: state.balance.total,
+    balance: state?.balance?.total,
     update: updateBalance,
     reload,
   };
 };
-
-export default useBalanceAction;
