@@ -11,12 +11,12 @@ import {
   FormNumberField,
   FormRadioGroup,
   FormSelectField,
-  Switch,
+  FormSwitch,
   Text,
   useTheme,
 } from '@rallx-artis/rallx-mobile-material-you';
 import clsx from 'clsx';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import {
   Control,
   FieldErrors,
@@ -132,23 +132,16 @@ const TransactionEntry: React.FC<TransactionFieldProps> = React.memo(
 
     const { setValue } = expenseForm;
     const path = `accounts.[${index}]`;
-
-    const [isLoan, setLoan] = useState(false);
-
-    const toggleLoan = () => {
-      if (isLoan) {
-        setValue(`${path}.loan`, '');
-      } else {
-        setValue(`${path}.account`, '');
-      }
-      setLoan((prev) => !prev);
-    };
+    const isLoan = expenseForm.watch(`${path}.isLoan`);
 
     useEffect(() => {
-      if (isLoan && loanList?.length === 1) {
-        setValue(`${path}.loan`, loanList[0]?.id);
-      } else if (!isLoan && accountList?.length === 1) {
-        setValue(`${path}.account`, loanList[0]?.id);
+      if (isLoan) {
+        setValue(`${path}.account`, '');
+        loanList?.length === 1 && setValue(`${path}.loan`, loanList[0]?.id);
+      } else {
+        setValue(`${path}.loan`, '');
+        accountList?.length === 1 &&
+          setValue(`${path}.account`, accountList[0]?.id);
       }
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isLoan]);
@@ -228,7 +221,7 @@ const TransactionEntry: React.FC<TransactionFieldProps> = React.memo(
             />
 
             <View>
-              <Switch checked={isLoan} onChange={toggleLoan} label="Loan" />
+              <FormSwitch name={`${path}.isLoan`} label="Loan" {...formProps} />
             </View>
           </View>
         </View>

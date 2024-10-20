@@ -13,6 +13,7 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import { TouchableRipple } from 'react-native-paper';
 import Popover from 'react-native-popover-view';
+import { fontPrimary } from '../config';
 
 type PickerDataProps = {
   month: NumChar;
@@ -21,18 +22,18 @@ type PickerDataProps = {
 };
 
 const MONTHS = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
+  'January',
+  'February',
+  'March',
+  'April',
   'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
 ];
 
 export const MonthPicker: React.FC = () => {
@@ -91,9 +92,10 @@ const PickerData: React.FC<PickerDataProps> = ({ month, year, onPress }) => {
     <View className={clsx(layouts.lrPartition)}>
       {/* <IconButton icon="chevron-left" /> */}
       <TouchableRipple onPress={onPress}>
-        <Text className="text-2xl">{`${
-          MONTHS[convertToInt(month)]
-        }, ${year}`}</Text>
+        <Text
+          className="text-2xl"
+          style={{ fontFamily: fontPrimary.semibold }}
+        >{`${MONTHS[convertToInt(month)]}, ${year}`}</Text>
       </TouchableRipple>
       {/* <IconButton icon="chevron-right" /> */}
     </View>

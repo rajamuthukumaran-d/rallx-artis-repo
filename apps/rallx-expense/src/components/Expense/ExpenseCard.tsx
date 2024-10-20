@@ -99,7 +99,7 @@ export const ExpenseCard: React.FC<Props> = ({ data, date }) => {
       backgroundColor={
         isDark ? colorScheme.background : colorScheme.secondaryContainer
       }
-      className={clsx('mb-4', PAGE_CONTAINER_MX)}
+      className={clsx('mb-6', PAGE_CONTAINER_MX)}
     >
       <View className={layouts.lrPartition}>
         <View className={clsx(layouts.alignRow, 'gap-2')}>
@@ -161,6 +161,7 @@ export const ExpenseCard: React.FC<Props> = ({ data, date }) => {
 
 const ExpenseEntry: React.FC<ExpenseEntryProps> = ({ data }) => {
   const { colorScheme } = useTheme();
+  const router = useRouter();
 
   const expenseDetails = data[0];
   const hasMoreTransactions = data.length > 1;
@@ -175,9 +176,32 @@ const ExpenseEntry: React.FC<ExpenseEntryProps> = ({ data }) => {
     }, 0);
   }, [data]);
 
+  const updateExpense = useCallback(() => {
+    if (data?.length) {
+      const formattedData = {
+        ...data[0],
+        accounts: data?.map((expense) => ({
+          account: expense?.account?.id,
+          loan: expense?.loan?.id,
+          amount: expense.transaction,
+          process: expense.type,
+          isLoan: !!expense?.loan?.id,
+        })),
+      };
+
+      router.push({
+        pathname: 'AddExpense',
+        params: {
+          existingData: JSON.stringify(formattedData),
+        },
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data]);
+
   return (
     <View>
-      <TouchableRipple className="mb-2">
+      <TouchableRipple className="mb-2" onPress={updateExpense}>
         <View>
           <View className={layouts.lrPartition}>
             <Text maxLength={36}>{expenseDetails.name}</Text>

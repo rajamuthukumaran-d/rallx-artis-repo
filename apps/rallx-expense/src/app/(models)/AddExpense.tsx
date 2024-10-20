@@ -1,10 +1,12 @@
-import { nullify } from '@rallx-artis/common-functions';
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
+import { logError, nullify } from '@rallx-artis/common-functions';
 import {
   Account,
   Category,
   ExpenseType,
   Loan,
   Transaction,
+  UpdateTransaction,
 } from '@rallx-artis/rallx-expense-data';
 import {
   FormDatePicker,
@@ -56,11 +58,12 @@ const AddExpense: React.FC = () => {
   const initData: Transaction = {
     name: existingData?.name || '',
     category: existingData?.category?.id || '',
-    accounts: [
+    accounts: existingData?.accounts || [
       {
         account: '',
         amount: '',
         process: ExpenseType.expense,
+        isLoan: false,
       },
     ],
     date: paramsData?.date || existingData?.date || new Date(),
@@ -120,12 +123,76 @@ const AddExpense: React.FC = () => {
     });
   };
 
+  const getConsolidatedTransactions = (data: Transaction) => {
+    return data.accounts?.map((entry) => {
+      if (entry.isLoan && entry.loan) {
+        return {
+          ...omit(data, 'accounts'),
+          transaction: entry.amount,
+          type: entry.process,
+          loan: loanList.find((loan) => loan.id === entry.loan),
+        } as UpdateTransaction;
+      } else if (entry.account) {
+        return {
+          ...omit(data, 'accounts'),
+          transaction: entry.amount,
+          type: entry.process,
+          account: accountList.find((account) => account.id === entry.account),
+        } as UpdateTransaction;
+      }
+
+      return null;
+    });
+  };
+
+  const updateExpense = (data: Transaction) => {
+    setLoading(true);
+    if (data) {
+      const transactions = getConsolidatedTransactions(data);
+      const processes = transactions
+        ?.filter((f) => !!f)
+        .map((tranx) => {
+          return database.expenseRepo.updateExpense(tranx);
+        });
+
+      processes &&
+        Promise.all(processes)
+          .catch((err) => logError(err))
+          .finally(() => {
+            reload();
+            setLoading(false);
+            navigation.goBack();
+          });
+    }
+  };
+
+  const deleteExpense = () => {
+    setLoading(true);
+    if (existingData) {
+      const transactions = getConsolidatedTransactions(existingData);
+      const processes = transactions
+        ?.filter((f) => !!f)
+        .map((tranx) => {
+          return database.expenseRepo.deleteExpense(tranx.id);
+        });
+
+      processes &&
+        Promise.all(processes)
+          .catch((err) => logError(err))
+          .finally(() => {
+            reload();
+            setLoading(false);
+            navigation.goBack();
+          });
+    }
+  };
+
   // -----------------------------------------------------------------------
 
   const onSubmit = (data: Transaction) => {
     const formattedData = nullify(data);
     if (isEdit) {
-      // updateExpense(formattedData)
+      updateExpense(formattedData);
     } else {
       addExpense(formattedData);
     }
@@ -151,8 +218,10 @@ const AddExpense: React.FC = () => {
 
   return (
     <ModalContainer
+      isEdit={!!existingData}
       isLoading={isLoadingInProgress}
       onSubmit={handleSubmit(onSubmit)}
+      onDelete={deleteExpense}
     >
       <View className="gap-6">
         <FormTextField name="name" label="Name *" isRequired {...formProps} />

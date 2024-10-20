@@ -24,8 +24,8 @@ type ModalContainerProps = Props & {
   isEdit?: boolean;
 };
 
-export const PAGE_CONTAINER_PX = 'px-4';
-export const PAGE_CONTAINER_MX = 'mx-4';
+export const PAGE_CONTAINER_PX = 'px-6';
+export const PAGE_CONTAINER_MX = 'mx-6';
 
 export const useThemeBackground = () => {
   const { isDark } = useTheme();

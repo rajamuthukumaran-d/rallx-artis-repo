@@ -14,7 +14,7 @@ export const Card: React.FC<Props> = ({
 
   return (
     <View
-      className={clsx('p-6 rounded-lg shadow-md', className)}
+      className={clsx('p-6 rounded-2xl shadow-md', className)}
       style={{
         backgroundColor: backgroundColor
           ? backgroundColor

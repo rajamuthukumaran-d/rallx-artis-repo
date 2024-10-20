@@ -186,32 +186,12 @@ export class ExpenseController {
       const transaction_id = genUUID();
 
       const accTransactions = accounts?.map(async (acc) => {
-        // Retrieve transfer account
-        const transfer_account: Account = await insertTypeObject(
-          acc.transfer_account,
-          this.conn,
-          Account
-        );
-        const transfer_loan: Loan = await insertTypeObject(
-          acc.transfer_loan,
-          this.conn,
-          Loan
-        );
-
-        const doesnt_count =
-          acc?.doesnt_count ?? transfer_account
-            ? transfer_account?.include_in_bal
-            : false;
-
         // Common Exp data for loan and account
         const expData = {
           user_id: this.userInfo.uid,
           category: categoryObj,
           type: acc.process,
           transaction: convertToInt(acc.amount),
-          transfer_account,
-          transfer_loan,
-          doesnt_count,
           transaction_id,
           name: `${name}`.trim(),
           description: description ? description?.trim() : description,
@@ -280,7 +260,6 @@ export class ExpenseController {
   };
 
   // &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&& Update Expense &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
-  // !! transfer account and loan is not up to date and going to be deprecated
   updateExpense = async (data: UpdateTransaction, options?: Options) => {
     return genPromise(async () => {
       // -------------------- Retrieve other DB data ---------------------------------
@@ -303,19 +282,9 @@ export class ExpenseController {
         this.conn,
         Account
       );
-      const transfer_account: Account = await insertTypeObject(
-        data?.transfer_account,
-        this.conn,
-        Account
-      );
 
       // Retrieve Loans
       const loan: Loan = await insertTypeObject(data?.loan, this.conn, Loan);
-      const transfer_loan: Loan = await insertTypeObject(
-        data?.transfer_loan,
-        this.conn,
-        Loan
-      );
 
       // --------------------------------------------------------------------------------
 
@@ -329,53 +298,6 @@ export class ExpenseController {
         data.type === ExpenseType.expense
           ? ExpenseType.income
           : ExpenseType.expense;
-
-      // ========================= Transfer account =========================================
-
-      if (transfer_account?.id || existingData?.transfer_account?.id) {
-        const isNewXferAccount =
-          transfer_account?.id !== existingData?.transfer_account?.id ||
-          isDiffAction;
-
-        if (isNewXferAccount) {
-          const updateOldXferAccount = () =>
-            this.conn.getRepository(Account).update(
-              { id: existingData?.transfer_account?.id },
-              {
-                balance: calcTransaction(
-                  existingData?.transfer_account?.balance,
-                  data.transaction,
-                  action
-                ),
-              }
-            );
-          process.push(updateOldXferAccount);
-        }
-
-        if (isTransactionChanged || isNewXferAccount) {
-          const balance = isNewXferAccount
-            ? calcTransaction(
-                transfer_account?.balance,
-                data.transaction,
-                action
-              )
-            : updateExistingTransaction(
-                transfer_account?.balance,
-                data.transaction,
-                existingData?.transaction,
-                reverseAction
-              );
-
-          const updateNewXferAccount = () =>
-            this.conn.getRepository(Account).update(
-              { id: transfer_account?.id },
-              {
-                balance,
-              }
-            );
-          process.push(updateNewXferAccount);
-        }
-      }
 
       // ========================= Account =========================================
 
@@ -420,47 +342,6 @@ export class ExpenseController {
             );
           };
           process.push(updateNewAccount);
-        }
-      }
-
-      // ========================= Transfer loan =========================================
-
-      if (transfer_loan?.id || existingData?.transfer_loan?.id) {
-        const isNewXferLoan =
-          transfer_loan.id !== existingData?.transfer_loan.id || isDiffAction;
-
-        if (isNewXferLoan) {
-          const updateOldXferLoan = () =>
-            this.conn.getRepository(Loan).update(
-              { id: existingData?.transfer_loan.id },
-              {
-                balance: calcTransaction(
-                  existingData?.transfer_loan.balance,
-                  data.transaction,
-                  action
-                ),
-              }
-            );
-
-          process.push(updateOldXferLoan);
-        }
-
-        if (isTransactionChanged || isNewXferLoan) {
-          const balance = isNewXferLoan
-            ? calcTransaction(transfer_loan.balance, data.transaction, action)
-            : updateExistingTransaction(
-                transfer_loan.balance,
-                data.transaction,
-                existingData?.transaction,
-                reverseAction
-              );
-
-          const updateNewXferLoan = () =>
-            this.conn
-              .getRepository(Loan)
-              .update({ id: transfer_loan.id }, { balance });
-
-          process.push(updateNewXferLoan);
         }
       }
 
@@ -510,7 +391,7 @@ export class ExpenseController {
       // ========================= Update Expense =========================================
 
       const updates: Partial<Expense> = {
-        ...omit(data, ['account', 'transfer_account', 'loan', 'transfer_loan']),
+        ...omit(data, ['account', 'loan']),
         category,
         name: `${data?.name}`?.trim(),
         transaction: convertToInt(data.transaction),
@@ -518,21 +399,9 @@ export class ExpenseController {
 
       const hasAccount = account && data?.account;
       const hasLoan = loan && data?.loan;
-      const hasTransferAccount = transfer_account && data?.transfer_account;
-      const hasTransferLoan = transfer_loan && data?.transfer_loan;
 
       update(updates, 'updates.account', () => (hasAccount ? account : null));
       update(updates, 'updates.loan', () => (hasLoan ? loan : null));
-
-      //!! probably need to be removed --------------------------------
-      //!! NOTE: Going to remove transfer account and load
-      update(updates, 'updates.transfer_account', () =>
-        hasTransferAccount ? transfer_account : null
-      );
-      update(updates, 'updates.transfer_loan', () =>
-        hasTransferLoan ? transfer_loan : null
-      );
-      //!! ------------------------------------------------------------
 
       const updateNewChanges = () => this.repo.update({ id: data.id }, updates);
 
@@ -546,7 +415,10 @@ export class ExpenseController {
 
   // &&&&&&&&&&&&&&&&&&&&&&&&&& Delete Expense &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
 
-  deleteExpense = (target: string | Expense, options: Options) => {
+  deleteExpense = (
+    target: string | Expense | UpdateTransaction,
+    options?: Options
+  ) => {
     return genPromise(async () => {
       // -------------------- Retrieve other DB data ---------------------------------
       const existingData: Expense = await insertTypeObject(
@@ -582,26 +454,6 @@ export class ExpenseController {
         process.push(updateAccount);
       }
 
-      // ========================= Update transfer Acccount ===================================
-
-      const transferAccId = existingData?.transfer_account?.id;
-
-      if (transferAccId) {
-        const updateXferAccount = () =>
-          this.conn.getRepository(Account).update(
-            { id: transferAccId },
-            {
-              balance: calcTransaction(
-                existingData?.transfer_account?.balance,
-                existingData?.transaction,
-                existingData?.type as ExpenseProcess
-              ),
-            }
-          );
-
-        process.push(updateXferAccount);
-      }
-
       // ========================= Update loan =========================================
 
       const loanId = existingData?.loan?.id;
@@ -622,31 +474,12 @@ export class ExpenseController {
         process.push(updateLoan);
       }
 
-      // ========================= Update transfer loan =========================================
-
-      const transferloanId = existingData?.transfer_loan?.id;
-
-      if (transferloanId) {
-        const updateLoan = () =>
-          this.conn.getRepository(Loan).update(
-            { id: transferloanId },
-            {
-              balance: calcTransaction(
-                existingData?.transfer_loan?.balance,
-                existingData?.transaction,
-                existingData?.type as ExpenseProcess
-              ),
-            }
-          );
-
-        process.push(updateLoan);
-      }
-
       // ========================= Delete existing expense =========================================
 
-      const deleteExpense = () => this.repo.delete({ id: existingData?.id });
+      const expenseToBeDeleted = () =>
+        this.repo.delete({ id: existingData?.id });
 
-      process.push(deleteExpense);
+      process.push(expenseToBeDeleted);
 
       // ==================================================================================
 
