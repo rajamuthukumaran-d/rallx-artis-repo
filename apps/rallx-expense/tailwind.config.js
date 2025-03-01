@@ -1,4 +1,4 @@
-const { Theme } = require('../../configs/rallx-purple-theme/src');
+const { Theme } = require('../../configs/rallx-purple-theme');
 
 /** @type {import('tailwindcss').Config} */
 module.exports = {

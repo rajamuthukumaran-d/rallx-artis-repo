@@ -1,0 +1,9 @@
+{
+  "name": "rallx-tools",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/rallx-tools",
+  "projectType": "application",
+  "tags": ["web"],
+  "// targets": "to see all targets run: nx show project rallx-tools --web",
+  "targets": {}
+}
