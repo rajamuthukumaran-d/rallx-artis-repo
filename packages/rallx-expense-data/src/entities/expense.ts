@@ -34,9 +34,17 @@ export class Expense {
   @JoinColumn()
   account!: Account;
 
+  @ManyToOne(() => Account, { nullable: true })
+  @JoinColumn()
+  transfer_account!: Account;
+
   @ManyToOne(() => Loan, { nullable: true })
   @JoinColumn()
   loan!: Loan;
+
+  @ManyToOne(() => Loan, { nullable: true })
+  @JoinColumn()
+  transfer_loan!: Loan;
 
   @Column()
   transaction!: number;

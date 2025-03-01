@@ -137,11 +137,11 @@ const TransactionEntry: React.FC<TransactionFieldProps> = React.memo(
     useEffect(() => {
       if (isLoan) {
         setValue(`${path}.account`, '');
-        loanList?.length === 1 && setValue(`${path}.loan`, loanList[0]?.id);
+        // loanList?.length === 1 && setValue(`${path}.loan`, loanList[0]?.id);
       } else {
         setValue(`${path}.loan`, '');
-        accountList?.length === 1 &&
-          setValue(`${path}.account`, accountList[0]?.id);
+        // accountList?.length === 1 &&
+        //   setValue(`${path}.account`, accountList[0]?.id);
       }
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isLoan]);

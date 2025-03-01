@@ -13,6 +13,8 @@ export type AccountAmt = {
   loan?: string | Loan;
   amount: number | string;
   rewardPercent?: number;
+  transfer_account?: string | Account;
+  transfer_loan?: string | Loan;
   process: ExpenseProcess;
   doesnt_count?: boolean;
   isLoan?: boolean;
@@ -29,10 +31,12 @@ export type Transaction = {
 
 export type UpdateTransaction = Omit<
   Expense,
-  'account' | 'loan' | 'transaction'
+  'transfer_account' | 'transfer_loan' | 'account' | 'loan' | 'transaction'
 > & {
-  account?: string | Account;
-  loan?: string | Loan;
+  transfer_account: string | Account;
+  account: string | Account;
+  transfer_loan: string | Loan;
+  loan: string | Loan;
   transaction: string | number;
 };
 
