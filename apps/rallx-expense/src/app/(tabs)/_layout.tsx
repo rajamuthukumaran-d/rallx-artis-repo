@@ -1,4 +1,3 @@
-// import { Tabs } from 'expo-router';
 import {
   Entypo,
   FontAwesome5,
@@ -9,33 +8,45 @@ import { withLayoutContext } from 'expo-router';
 
 import { createMaterialBottomTabNavigator } from 'react-native-paper/react-navigation';
 import Header from '../../components/Header';
-import AddExpenseButton from '../../components/Expense/AddExpenseButton';
+import { useTheme } from '@rallx-artis/rallx-mobile-material-you';
 
 const { Navigator } = createMaterialBottomTabNavigator();
 
 const Tabs = withLayoutContext(Navigator);
 
 const Layout: React.FC = () => {
+  const { colorScheme } = useTheme();
+
   return (
     <>
       <Header />
-      <Tabs>
+      <Tabs activeColor={colorScheme.primary}>
         <Tabs.Screen
           name="index"
           options={{
             title: 'Expense',
             headerShown: false,
             tabBarIcon: ({ color }: never) => (
-              <FontAwesome5 name="money-bill-wave" size={24} color={color} />
+              <Entypo name="wallet" size={24} color={color} />
             ),
           }}
         />
         <Tabs.Screen
-          name="Accounts"
+          name="Stats"
           options={{
-            title: 'Accounts',
+            title: 'Statistics',
+            headerShown: false,
             tabBarIcon: ({ color }: never) => (
-              <Entypo name="wallet" size={24} color={color} />
+              <Entypo name="area-graph" size={24} color={color} />
+            ),
+          }}
+        />
+        <Tabs.Screen
+          name="Fund"
+          options={{
+            title: 'Funds',
+            tabBarIcon: ({ color }: never) => (
+              <FontAwesome5 name="money-bill-wave" size={24} color={color} />
             ),
           }}
         />
@@ -62,7 +73,6 @@ const Layout: React.FC = () => {
           }}
         />
       </Tabs>
-      <AddExpenseButton />
     </>
   );
 };

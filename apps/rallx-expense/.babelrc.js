@@ -5,6 +5,9 @@ module.exports = function (api) {
       ['babel-preset-expo', { jsxImportSource: 'nativewind' }],
       'nativewind/babel',
     ],
-    plugins: ['babel-plugin-transform-typescript-metadata'],
+    plugins: [
+      'babel-plugin-transform-typescript-metadata',
+      'react-native-reanimated/plugin',
+    ],
   };
 };

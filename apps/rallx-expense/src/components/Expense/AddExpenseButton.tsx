@@ -1,20 +1,17 @@
 import { Link } from 'expo-router';
 import { FAB } from '@rallx-artis/rallx-mobile-material-you';
 import { View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-const AddExpenseButton: React.FC = () => {
-  const { bottom } = useSafeAreaInsets();
-
+export const AddExpenseButton: React.FC = () => {
   return (
     <View
       className="absolute m-8 right-0"
       style={{
-        bottom: bottom + 100,
+        bottom: 0,
       }}
     >
       <Link href="AddExpense">
-        <FAB variant="secondary" icon="plus" />
+        <FAB variant="primary" icon="plus" />
       </Link>
     </View>
   );

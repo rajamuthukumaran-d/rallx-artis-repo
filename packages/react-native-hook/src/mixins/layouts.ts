@@ -1,6 +1,6 @@
-import { StyleSheet } from 'react-native'
+import { StyleSheet } from 'react-native';
 
-export const layout = StyleSheet.create({
+export const rnLayout = StyleSheet.create({
   center: {
     display: 'flex',
     justifyContent: 'center',
@@ -47,4 +47,4 @@ export const layout = StyleSheet.create({
     display: 'flex',
     justifyContent: 'flex-end',
   },
-})
+});

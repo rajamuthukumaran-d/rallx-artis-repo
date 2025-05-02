@@ -15,9 +15,6 @@ export const useTheme = () => {
   return {
     ...theme,
     colorScheme: colorScheme as typeof MD3DarkTheme.colors,
-    themeConfig: {
-      ...themeConfig,
-      themeMode: themeConfig.themeMode || deviceColorScheme,
-    },
+    isDark: deviceColorScheme === 'dark',
   };
 };

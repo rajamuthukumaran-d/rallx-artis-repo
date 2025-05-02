@@ -1,5 +1,6 @@
 import { Button as RNButton } from 'react-native-paper';
 import type { ButtonProps } from './types';
+import { omit } from 'lodash';
 
 const varientConvertion = {
   transparent: 'text',
@@ -15,6 +16,7 @@ export const Button = ({
   rightIcon,
   leftIcon,
   variant,
+  style,
   ...rest
 }: ButtonProps) => {
   const icon = rightIcon ?? leftIcon;
@@ -23,6 +25,8 @@ export const Button = ({
     <RNButton
       icon={icon}
       mode={variant ? varientConvertion[variant] : 'contained'}
+      textColor={style?.color}
+      style={omit(style, 'color')}
       {...rest}
     >
       {title || children}

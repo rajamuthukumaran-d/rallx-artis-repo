@@ -1,15 +1,11 @@
-import {
-  Control,
-  FieldErrors,
-  FieldValues,
-  RegisterOptions,
-} from 'react-hook-form';
+import { Control, FieldValues, RegisterOptions } from 'react-hook-form';
 import {
   CheckBoxProps,
   DatePickerFieldProps,
   InputFieldProps,
   RadioButtonsProps,
   SelectProps,
+  SwitchProps,
 } from '../inputs';
 
 export type FormFieldCommonProps<T extends FieldValues = any> = {
@@ -20,7 +16,7 @@ export type FormFieldCommonProps<T extends FieldValues = any> = {
     RegisterOptions,
     'valueAsNumber' | 'valueAsDate' | 'setValueAs'
   >;
-  errors?: FieldErrors['root'][];
+  errors?: any;
   isRequired?: boolean;
 };
 
@@ -29,6 +25,8 @@ export type FormInputFieldProps = FormFieldCommonProps & InputFieldProps;
 export type FormSelectFieldProps = FormFieldCommonProps & SelectProps;
 
 export type FormCheckboxProps = FormFieldCommonProps & CheckBoxProps;
+
+export type FormSwitchProps = FormFieldCommonProps & SwitchProps;
 
 export type FormRadioGroupProps = FormFieldCommonProps & RadioButtonsProps;
 

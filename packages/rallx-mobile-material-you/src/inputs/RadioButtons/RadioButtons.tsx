@@ -19,7 +19,7 @@ export const RadioButtons: React.FC<RadioButtonsProps> = ({
         <View
           className={clsx(
             listDirection === 'horizontal'
-              ? 'flex-row items-center gap-2'
+              ? 'flex-row items-center gap-2 flex-wrap'
               : 'flex-column justify-center'
           )}
         >
@@ -36,11 +36,17 @@ export const RadioButtons: React.FC<RadioButtonsProps> = ({
   );
 };
 
-export const RadioButton: React.FC<RadioButtonProps> = ({ name, ...rest }) => {
+const RadioButton: React.FC<RadioButtonProps> = ({
+  name,
+  id,
+  icon,
+  ...rest
+}) => {
   return (
     <View className={'flex-row items-center'}>
-      <RNRadioButton {...rest} />
-      <Text className="mt-1">{name}</Text>
+      <RNRadioButton value={id} {...rest} />
+      {!!icon && <View className="mr-2">{icon}</View>}
+      <Text>{name}</Text>
     </View>
   );
 };

@@ -7,8 +7,13 @@ export type SelectOption = optionProps & {
   //   section?: string;
 };
 
+type MultiSelectValue = {
+  isMultiSelection?: true;
+  value?: string[];
+};
+
 export type SelectProps = ReactNativeComponentBase<{
-  value?: any;
+  value?: string;
   onChange?: (value: any) => void;
   options?: SelectOption[];
   label?: string;
@@ -18,11 +23,12 @@ export type SelectProps = ReactNativeComponentBase<{
   error?: string;
   unmountErrorWhenNoErrors?: boolean;
 }> &
+  MultiSelectValue &
   CommonInputComponentBase;
 
 export type SelectEntry = {
   data: SelectOption;
   onChange: (e: SelectOption) => void;
   isMultiSelection?: boolean;
-  selectedValue?: any;
-};
+  value?: string;
+} & MultiSelectValue;
