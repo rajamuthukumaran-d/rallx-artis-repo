@@ -4,63 +4,63 @@ import {
   JoinColumn,
   ManyToOne,
   PrimaryGeneratedColumn,
-} from 'typeorm'
-import { Account } from './account'
-import { Category } from './category'
-import { Loan } from './loan'
+} from 'typeorm';
+import { Account } from './account';
+import { Category } from './category';
+import { Loan } from './loan';
 
 @Entity('expense')
 export class Expense {
   @PrimaryGeneratedColumn('uuid')
-  id!: string
+  id!: string;
 
   @Column()
-  transaction_id!: string
+  transaction_id!: string;
 
   @Column()
-  user_id!: string
+  user_id!: string;
 
   @Column()
-  name!: string
+  name!: string;
 
   @Column()
-  type!: string
+  type!: string;
 
   @ManyToOne(() => Category, { nullable: true })
   @JoinColumn()
-  category!: Category
+  category!: Category;
 
   @ManyToOne(() => Account, { nullable: true })
   @JoinColumn()
-  account!: Account
+  account!: Account;
 
   @ManyToOne(() => Account, { nullable: true })
   @JoinColumn()
-  transfer_account!: Account
+  transfer_account!: Account;
 
   @ManyToOne(() => Loan, { nullable: true })
   @JoinColumn()
-  loan!: Loan
+  loan!: Loan;
 
   @ManyToOne(() => Loan, { nullable: true })
   @JoinColumn()
-  transfer_loan!: Loan
+  transfer_loan!: Loan;
 
   @Column()
-  transaction!: number
+  transaction!: number;
 
   @Column()
-  date!: Date
+  date!: Date;
 
   @Column({ nullable: true })
-  reward_point!: number
+  reward_point!: number;
 
   @Column({ nullable: true })
-  exp_date!: Date
+  exp_date!: Date;
 
   @Column()
-  doesnt_count!: boolean
+  doesnt_count!: boolean;
 
   @Column({ nullable: true })
-  description!: string
+  description!: string;
 }

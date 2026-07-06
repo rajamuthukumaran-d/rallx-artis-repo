@@ -17,6 +17,7 @@ export type AccountAmt = {
   transfer_loan?: string | Loan;
   process: ExpenseProcess;
   doesnt_count?: boolean;
+  isLoan?: boolean;
 };
 
 export type Transaction = {
@@ -48,7 +49,6 @@ export type BalancePeriod = {
 export type TransactionBalance = {
   income: number;
   expense: number;
-  transfer: number;
 };
 
 export type ExpenseFilter = {

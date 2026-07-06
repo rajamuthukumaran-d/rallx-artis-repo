@@ -11,6 +11,7 @@ import { useState } from 'react';
 import { ReactChild } from '@rallx-artis/react-common-types';
 import { TouchableRipple } from 'react-native-paper';
 import { OnPressCallback } from '@rallx-artis/react-native-common-types';
+import { fontPrimary } from '../../config';
 
 type Props = {
   category: Category;
@@ -62,7 +63,7 @@ const CategoryEntry: React.FC<Props> = ({ category, onDelete, onUpdate }) => {
       <TouchableRipple onPress={() => setEditing(true)}>
         <Text
           className="text-lg"
-          style={{ fontFamily: 'Montserrat_bold' }}
+          style={{ fontFamily: fontPrimary.bold }}
           maxLength={35}
         >
           {category.name}

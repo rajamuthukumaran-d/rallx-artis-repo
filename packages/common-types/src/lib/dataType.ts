@@ -23,6 +23,6 @@ export type Range = {
 };
 
 export type optionProps = {
-  value: any;
+  id: any;
   name: string;
 };

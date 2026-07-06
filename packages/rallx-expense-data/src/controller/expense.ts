@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { isEmpty, omit, update } from 'lodash';
-import * as dayjs from 'dayjs';
+import dayjs from 'dayjs';
 import { Repository, Between, DataSource } from 'typeorm';
 import { convertToInt, genUUID, logError } from '@rallx-artis/common-functions';
 import { ExpenseType } from '../constants/expense';
@@ -168,7 +168,6 @@ export class ExpenseController {
       return {
         income: 0,
         expense: 0,
-        transfer: 0,
       };
     }
   };
@@ -232,7 +231,7 @@ export class ExpenseController {
             loan: loanObj,
           });
 
-          const addExpense = () => this.repo.save(expense);
+          const saveAddExpense = () => this.repo.save(expense);
 
           const updateLoan = () =>
             this.conn.getRepository(Loan).update(
@@ -246,32 +245,36 @@ export class ExpenseController {
               }
             );
 
-          return Promise.all([addExpense(), updateLoan()]);
-        }
-
-        // ========================= Update if account =========================================
-        const accObj: Account = await insertTypeObject(
-          acc.account,
-          this.conn,
-          Account
-        );
-
-        const expense = this.repo.create({
-          ...expData,
-          account: accObj,
-        });
-
-        const addExpense = () => this.repo.save(expense);
-
-        const updateAccount = () =>
-          this.conn.getRepository(Account).update(
-            { id: accObj.id },
-            {
-              balance: calcTransaction(accObj.balance, acc.amount, acc.process),
-            }
+          return Promise.all([saveAddExpense(), updateLoan()]);
+        } else {
+          // ========================= Update if account =========================================
+          const accObj: Account = await insertTypeObject(
+            acc.account,
+            this.conn,
+            Account
           );
 
-        return Promise.all([addExpense(), updateAccount()]);
+          const expense = this.repo.create({
+            ...expData,
+            account: accObj,
+          });
+
+          const saveAddExpense = () => this.repo.save(expense);
+
+          const updateAccount = () =>
+            this.conn.getRepository(Account).update(
+              { id: accObj.id },
+              {
+                balance: calcTransaction(
+                  accObj.balance,
+                  acc.amount,
+                  acc.process
+                ),
+              }
+            );
+
+          return Promise.all([saveAddExpense(), updateAccount()]);
+        }
       });
 
       // ====================================================================================
@@ -547,7 +550,10 @@ export class ExpenseController {
 
   // &&&&&&&&&&&&&&&&&&&&&&&&&& Delete Expense &&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&&
 
-  deleteExpense = (target: string | Expense, options: Options) => {
+  deleteExpense = (
+    target: string | Expense | UpdateTransaction,
+    options?: Options
+  ) => {
     return genPromise(async () => {
       // -------------------- Retrieve other DB data ---------------------------------
       const existingData: Expense = await insertTypeObject(
@@ -645,9 +651,11 @@ export class ExpenseController {
 
       // ========================= Delete existing expense =========================================
 
-      const deleteExpense = () => this.repo.delete({ id: existingData?.id });
+      const expenseToBeDeleted = () => {
+        this.repo.delete({ id: existingData?.id });
+      };
 
-      process.push(deleteExpense);
+      process.push(expenseToBeDeleted);
 
       // ==================================================================================
 

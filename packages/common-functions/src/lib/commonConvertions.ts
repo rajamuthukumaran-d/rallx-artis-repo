@@ -7,7 +7,7 @@ export type CurrencyProps = (
     type?: 'INR' | 'USD' | string;
     zeroOnNull?: boolean;
   }
-) => string | null;
+) => string;
 export const currency: CurrencyProps = (cur, config) => {
   const { type = 'INR', zeroOnNull = true } = config || {};
   const curType = type !== 'INR' ? 'en-US' : 'en-IN';
@@ -27,7 +27,7 @@ export const currency: CurrencyProps = (cur, config) => {
     }).format(0);
   }
 
-  return null;
+  return '';
 };
 
 // -----------------------------------------------------------------------
@@ -79,4 +79,28 @@ export const prefixZeroToInt = (value = 0, base = 10) => {
   }
 
   return value < base ? `${prefix}${value}` : value;
+};
+
+// -----------------------------------------------------------------------
+
+export type NumberShortnerProps = (
+  value: NumChar,
+  config?: {
+    max?: number;
+    method?: 'symbol';
+  }
+) => NumChar;
+
+export const numberShotner: NumberShortnerProps = (value, config) => {
+  const val = convertToInt(value);
+  const { max = 100000000, method = 'symbol' } = config || {};
+
+  switch (method) {
+    case 'symbol': {
+      return val > max ? `${val}+` : val;
+    }
+    default: {
+      return value;
+    }
+  }
 };

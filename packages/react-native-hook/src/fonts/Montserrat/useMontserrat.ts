@@ -1,5 +1,23 @@
 import { useFonts } from 'expo-font';
 
+export const fontMontserrat = {
+  normal: 'Montserrat',
+  medium: 'Montserrat_medium',
+  semibold: 'Montserrat_semibold',
+  bold: 'Montserrat_bold',
+  extrabold: 'Montserrat_extrabold',
+  black: 'Montserrat_black',
+  thin: 'Montserrat_thin',
+  light: 'Montserrat_light',
+  // -------------------------------------
+  italic: 'Montserrat_italic',
+  mediumItalic: 'Montserrat_medium_italic',
+  semiboldItalic: 'Montserrat_semibold_italic',
+  boldItalic: 'Montserrat_bold_italic',
+  extraboldItalic: 'Montserrat_extrabold_italic',
+  blackItalic: 'Montserrat_black_italic',
+};
+
 export const useMontserrat = () => {
   const fontDetails = useFonts({
     Montserrat: require('../../../../../assets/fonts/Montserrat/Montserrat-Regular.ttf'),

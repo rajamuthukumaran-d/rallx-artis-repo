@@ -23,6 +23,7 @@
         "ignoreCase": true,
         "ignoreDeclarationSort": true
       }
-    ]
+    ],
+    "@typescript-eslint/no-explicit-any": "off"
   }
 }

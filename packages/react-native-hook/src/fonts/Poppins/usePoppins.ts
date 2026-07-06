@@ -1,5 +1,23 @@
 import { useFonts } from 'expo-font';
 
+export const fontPoppins = {
+  regular: 'Poppins',
+  medium: 'Poppins_medium',
+  semibold: 'Poppins_semibold',
+  bold: 'Poppins_bold',
+  extrabold: 'Poppins_extrabold',
+  black: 'Poppins_black',
+  thin: 'Poppins_thin',
+  light: 'Poppins_light',
+  // ---------------------------------
+  italic: 'Poppins_italic',
+  mediumItalic: 'Poppins_medium_italic',
+  semiboldItalic: 'Poppins_semibold_italic',
+  boldItalic: 'Poppins_bold_italic',
+  extraboldItalic: 'Poppins_extrabold_italic',
+  blackItalic: 'Poppins_black_italic',
+};
+
 export const usePoppins = () => {
   const fontDetails = useFonts({
     Poppins: require('../../../../../assets/fonts/poppins/Poppins-Regular.ttf'),

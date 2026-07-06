@@ -5,6 +5,7 @@ import {
   FormInputFieldProps,
   FormRadioGroupProps,
   FormSelectFieldProps,
+  FormSwitchProps,
 } from './types';
 import {
   Checkbox,
@@ -12,6 +13,7 @@ import {
   NumberField,
   RadioButtons,
   Select,
+  Switch,
   TextField,
 } from '../inputs';
 import { get } from 'lodash';
@@ -124,6 +126,33 @@ export const FormCheckbox: React.FC<FormCheckboxProps> = ({
           checked={value}
           onChange={(isSelected) => onChange(isSelected)}
           error={get(errors, `${name}.message`)}
+        />
+      )}
+    />
+  );
+};
+
+// -------------------- Switch -------------------------------------
+
+export const FormSwitch: React.FC<FormSwitchProps> = ({
+  name,
+  control,
+  defaultValue,
+  rules = {},
+  errors,
+  ...rest
+}) => {
+  return (
+    <Controller
+      name={name}
+      control={control}
+      defaultValue={defaultValue}
+      rules={{ required: rest.isRequired ? 'Required' : '', ...rules }}
+      render={({ field: { onChange, value } }) => (
+        <Switch
+          {...rest}
+          checked={value}
+          onChange={(isSelected) => onChange(isSelected)}
         />
       )}
     />

@@ -49,7 +49,13 @@ export class Loan {
   exp_date!: Date;
 
   @Column({ nullable: true })
+  min_payment_percentage!: number;
+
+  @Column({ nullable: true })
   interest!: number;
+
+  @Column({ nullable: true })
+  duration!: number;
 
   @Column({ nullable: true })
   default_reward_point!: number;
